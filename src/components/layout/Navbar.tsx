@@ -124,7 +124,6 @@ export function Navbar() {
                 className="flex items-baseline justify-between px-3 py-3.5 text-white"
               >
                 <span className="display text-[34px] font-bold">{item.label}</span>
-                <span className="font-mono text-[11px] text-white/40">0{i + 1}</span>
               </Link>
             </li>
           ))}

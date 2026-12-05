@@ -55,11 +55,11 @@ export function Classes() {
                 aria-pressed={filter === f}
                 onClick={() => setFilter(f)}
                 className={clsx(
-                  "inline-flex h-10 items-center gap-2 rounded-lg px-4 font-mono text-[12px] uppercase tracking-wider transition",
+                  "inline-flex h-10 items-center gap-2 rounded-full px-4 text-sm font-medium transition",
                   filter === f ? "bg-orange text-navy" : "bg-white/[0.07] text-white/75 hover:bg-white/15 hover:text-white",
                 )}
               >
-                {filter === f && <span className="h-1.5 w-1.5 bg-navy" aria-hidden />}
+                {filter === f && <span className="h-1.5 w-1.5 rounded-full bg-navy" aria-hidden />}
                 {f}
               </button>
             ))}

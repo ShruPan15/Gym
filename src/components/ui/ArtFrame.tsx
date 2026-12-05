@@ -57,7 +57,7 @@ export function ArtFrame({
       {!src && note && site.showAssetNotes && (
         <span
           className={clsx(
-            "absolute z-10 inline-flex max-w-[85%] items-center gap-1.5 rounded-full px-2.5 py-1 font-mono text-[9.5px] uppercase tracking-[0.12em] backdrop-blur-sm",
+            "absolute z-10 inline-flex max-w-[85%] items-center gap-1.5 rounded-full px-2.5 py-1 text-[11px] font-medium backdrop-blur-sm",
             noteTone === "light" ? "bg-black/30 text-white/75" : "bg-white/70 text-navy/70",
             { tl: "left-3 top-3", tr: "right-3 top-3", bl: "bottom-3 left-3", br: "bottom-3 right-3" }[notePos],
           )}

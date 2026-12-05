@@ -35,8 +35,7 @@ export function Facilities() {
               <div className="absolute inset-0 bg-gradient-to-t from-navy-950/80 via-transparent to-transparent" />
               <div className="absolute inset-x-0 bottom-0 z-10 flex items-end justify-between p-5 text-white sm:p-6">
                 <div>
-                  <p className="font-mono text-[11px] text-white/60">0{i + 1}</p>
-                  <h3 className={clsx("display mt-1", i === 0 ? "text-5xl sm:text-6xl" : "text-3xl")}>{f.name}</h3>
+                  <h3 className={clsx("display", i === 0 ? "text-5xl sm:text-6xl" : "text-3xl")}>{f.name}</h3>
                 </div>
               </div>
             </li>
@@ -106,8 +105,8 @@ export function Testimonials() {
       <div className="container-x relative">
         <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
           <SectionHeading tone="dark" index="08" eyebrow="Community" title={<span id="community-title">Show up.</span>} accent="Get stronger." />
-          <p className="inline-flex items-center gap-2 self-start rounded-full border border-dashed border-white/30 px-3.5 py-1.5 font-mono text-[11px] uppercase tracking-wider text-white/60 lg:self-auto">
-            Sample testimonials · placeholder content
+          <p className="inline-flex items-center gap-2 self-start rounded-full border border-dashed border-white/30 px-3.5 py-1.5 text-[13px] font-medium text-white/60 lg:self-auto">
+            Sample testimonials, placeholder content
           </p>
         </div>
         <ul className="mt-16 grid gap-5 lg:grid-cols-3">
@@ -117,7 +116,7 @@ export function Testimonials() {
                 <Quote className="h-8 w-8 text-orange" aria-hidden />
                 <blockquote className="mt-6 flex-1 text-xl leading-snug text-white/90">“{t.quote}”</blockquote>
                 <figcaption className="mt-8 flex items-center gap-3 border-t border-white/10 pt-5 text-sm text-white/55">
-                  <span className="grid h-9 w-9 place-items-center rounded-full bg-harbor-700 font-mono text-xs text-white/70">S{i + 1}</span>
+                  <span className="grid h-9 w-9 place-items-center rounded-full bg-harbor-700 text-xs font-semibold text-white/70">S{i + 1}</span>
                   {t.who}
                 </figcaption>
               </figure>

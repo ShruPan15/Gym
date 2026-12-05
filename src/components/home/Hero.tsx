@@ -25,7 +25,7 @@ export function Hero() {
         {/* Copy */}
         <div className="lg:col-span-7">
           <p className="animate-rise inline-flex items-center gap-2 rounded-full bg-orange/15 py-1.5 pl-1.5 pr-3.5 text-[13px] text-orange-300 ring-1 ring-orange/30">
-            <span className="rounded-full bg-orange px-2 py-0.5 text-[11px] font-bold uppercase tracking-wide text-navy">New</span>
+            <span className="rounded-full bg-orange px-2 py-0.5 text-xs font-bold text-navy">New</span>
             Memberships from {from}/month
           </p>
 

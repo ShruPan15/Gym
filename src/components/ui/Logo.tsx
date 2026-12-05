@@ -42,7 +42,7 @@ export function Logo({
         <span className="whitespace-nowrap font-display text-[22px] font-extrabold uppercase italic tracking-tight">
           Iron Harbor
         </span>
-        <span className="mt-0.5 font-mono text-[9px] font-medium uppercase tracking-[0.42em] opacity-70">
+        <span className="mt-1 text-[9px] font-semibold uppercase tracking-[0.38em] opacity-70">
           Fitness
         </span>
       </span>

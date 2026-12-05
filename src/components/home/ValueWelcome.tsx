@@ -44,7 +44,6 @@ export function ValueProps() {
                 <span className="grid h-12 w-12 place-items-center rounded-full bg-orange-50 text-orange-600 transition-colors duration-500 group-hover:bg-orange group-hover:text-navy">
                   <v.icon className="h-[22px] w-[22px]" strokeWidth={1.75} aria-hidden />
                 </span>
-                <span className="font-mono text-xs text-muted transition-colors group-hover:text-white/40">0{i + 1}</span>
               </div>
               <h3 className="mt-14 text-lg font-semibold tracking-tight text-navy transition-colors group-hover:text-white">{v.title}</h3>
               <p className="mt-2.5 text-[15px] leading-relaxed text-muted transition-colors group-hover:text-white/65">{v.body}</p>

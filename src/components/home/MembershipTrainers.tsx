@@ -37,7 +37,7 @@ export function Membership() {
                     <div aria-hidden className="grain pointer-events-none absolute inset-0 overflow-hidden rounded-[var(--radius-card)]">
                       <div className="absolute -right-20 -top-24 h-72 w-72 rounded-full bg-orange/40 blur-3xl" />
                     </div>
-                    <span className="absolute right-6 top-6 inline-flex items-center gap-1.5 rounded-full bg-orange px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-navy">
+                    <span className="absolute right-6 top-6 inline-flex items-center gap-1.5 rounded-full bg-orange px-3 py-1 text-xs font-bold text-navy">
                       <Sparkles className="h-3 w-3" aria-hidden /> Best value
                     </span>
                   </>
@@ -107,7 +107,7 @@ export function Trainers() {
                 <div className="absolute inset-0 bg-gradient-to-t from-navy-950/95 via-navy-950/20 to-transparent" />
                 <div className="absolute inset-x-3 bottom-3 z-10 rounded-[10px] p-4 transition-colors duration-500 group-hover:bg-orange group-focus-within:bg-orange">
                   <h3 className="display text-[30px] transition-colors group-hover:text-navy group-focus-within:text-navy">{t.name}</h3>
-                  <p className="text-[13px] font-semibold uppercase tracking-wide text-orange transition-colors group-hover:text-navy group-focus-within:text-navy">{t.specialty}</p>
+                  <p className="text-sm font-semibold text-orange transition-colors group-hover:text-navy group-focus-within:text-navy">{t.specialty}</p>
                   <div className="grid grid-rows-[0fr] transition-all duration-500 group-hover:grid-rows-[1fr] group-focus-within:grid-rows-[1fr]">
                     <div className="overflow-hidden">
                       <p className="pt-3 text-sm text-navy/80">{t.intro}</p>

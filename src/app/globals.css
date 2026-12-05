@@ -23,7 +23,6 @@
   /* Type */
   --font-display: var(--font-barlow), "Barlow Condensed", "Oswald", system-ui, sans-serif;
   --font-sans: var(--font-inter), "Inter", system-ui, sans-serif;
-  --font-mono: var(--font-jetbrains), ui-monospace, monospace;
 
   /* Radii — restrained on purpose */
   --radius-card: 14px;
@@ -55,7 +54,7 @@
     @apply mx-auto w-full max-w-[1320px] px-5 sm:px-8 lg:px-12;
   }
   .eyebrow {
-    @apply font-mono text-[11px] font-medium uppercase tracking-[0.18em];
+    @apply font-sans text-[13px] font-semibold tracking-normal;
   }
   .display {
     @apply font-display font-extrabold uppercase leading-[0.88] tracking-[-0.01em];

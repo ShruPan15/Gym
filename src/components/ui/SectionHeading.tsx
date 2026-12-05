@@ -30,7 +30,6 @@ export function SectionHeading({
         )}
       >
         <span className="h-1.5 w-1.5 rounded-full bg-orange" aria-hidden />
-        {index && <span>({index})</span>}
         {eyebrow}
       </p>
       <h2
