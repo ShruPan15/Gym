@@ -31,7 +31,7 @@ export function Facilities() {
         <ul className="mt-14 grid gap-4 sm:grid-cols-2 lg:grid-cols-12">
           {facilities.map((f, i) => (
             <li key={f.name} className={clsx("group relative overflow-hidden rounded-[var(--radius-card)]", bento[i])}>
-              <ArtFrame variant={f.art} note={f.photo} notePos="tr" className="absolute inset-0" />
+              <ArtFrame variant={f.art} note={f.photo} src={f.image} alt={`${f.name} (demonstration image)`} notePos="tr" className="absolute inset-0" />
               <div className="absolute inset-0 bg-gradient-to-t from-navy-950/80 via-transparent to-transparent" />
               <div className="absolute inset-x-0 bottom-0 z-10 flex items-end justify-between p-5 text-white sm:p-6">
                 <div>
@@ -67,7 +67,7 @@ export function Shop() {
             <li key={p.slug}>
               <article className="group flex h-full flex-col rounded-[var(--radius-card)] bg-white p-3 ring-1 ring-navy/[0.06] transition-shadow duration-500 hover:shadow-[0_30px_60px_-30px_rgba(11,23,40,.35)]">
                 <Link href={`/shop/${p.slug}`} className="relative block overflow-hidden rounded-[10px]" aria-label={`View ${p.name}`}>
-                  <ArtFrame variant={p.art} note={p.photo} className="aspect-square" />
+                  <ArtFrame variant={p.art} note={p.photo} src={p.image} alt={p.name} className="aspect-square" />
                   <span className="absolute bottom-3 left-3 z-10 rounded-full bg-white px-2.5 py-1 text-[11px] font-semibold text-navy">{p.category}</span>
                 </Link>
                 <div className="flex flex-1 flex-col px-2 pb-1 pt-5">

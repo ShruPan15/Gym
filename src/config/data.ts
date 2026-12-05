@@ -78,11 +78,13 @@ export interface ClassType {
   difficulty: Difficulty;
   art: ArtVariant;
   photo: string;
+  image?: string;
 }
 
 export const classTypes: ClassType[] = [
   {
     slug: "strength-training",
+    image: "/images/class-strength.webp",
     name: "Strength Training",
     category: "Strength",
     blurb: "Coached barbell and dumbbell work that builds real, usable strength.",
@@ -93,6 +95,7 @@ export const classTypes: ClassType[] = [
   },
   {
     slug: "hiit",
+    image: "/images/class-hiit.webp",
     name: "HIIT",
     category: "Cardio",
     blurb: "Short, sharp intervals that leave you energised — not flattened.",
@@ -103,6 +106,7 @@ export const classTypes: ClassType[] = [
   },
   {
     slug: "yoga-mobility",
+    image: "/images/class-yoga.webp",
     name: "Yoga & Mobility",
     category: "Mind & Body",
     blurb: "Restore range of motion, breathe deeper and move without stiffness.",
@@ -113,6 +117,7 @@ export const classTypes: ClassType[] = [
   },
   {
     slug: "indoor-cycling",
+    image: "/images/class-cycling.webp",
     name: "Indoor Cycling",
     category: "Cardio",
     blurb: "Rhythm-driven rides with coached climbs and sprint intervals.",
@@ -123,6 +128,7 @@ export const classTypes: ClassType[] = [
   },
   {
     slug: "functional-fitness",
+    image: "/images/class-functional.webp",
     name: "Functional Fitness",
     category: "Strength",
     blurb: "Carry, push, pull and hinge — strength for everyday life.",
@@ -133,6 +139,7 @@ export const classTypes: ClassType[] = [
   },
   {
     slug: "boxing-conditioning",
+    image: "/images/class-boxing.webp",
     name: "Boxing & Conditioning",
     category: "Combat",
     blurb: "Pad work, footwork and conditioning rounds. No experience needed.",
@@ -150,11 +157,13 @@ export interface Trainer {
   intro: string;
   photo: string;
   art: ArtVariant;
+  image?: string;
 }
 
 export const trainers: Trainer[] = [
   {
     slug: "maya-okafor",
+    image: "/images/trainer-1.webp",
     name: "Maya Okafor",
     specialty: "Strength & Conditioning",
     intro: "Helps first-timers fall in love with the barbell.",
@@ -163,6 +172,7 @@ export const trainers: Trainer[] = [
   },
   {
     slug: "daniel-reyes",
+    image: "/images/trainer-2.webp",
     name: "Daniel Reyes",
     specialty: "Boxing & HIIT",
     intro: "High energy, sharp technique, zero ego.",
@@ -171,6 +181,7 @@ export const trainers: Trainer[] = [
   },
   {
     slug: "priya-shah",
+    image: "/images/trainer-3.webp",
     name: "Priya Shah",
     specialty: "Yoga & Mobility",
     intro: "Moves you better so you can train longer.",
@@ -179,6 +190,7 @@ export const trainers: Trainer[] = [
   },
   {
     slug: "jordan-lee",
+    image: "/images/trainer-4.webp",
     name: "Jordan Lee",
     specialty: "Functional Fitness",
     intro: "Builds strength you'll use outside the gym.",
@@ -195,11 +207,13 @@ export interface Product {
   art: ArtVariant;
   photo: string;
   options?: string;
+  image?: string;
 }
 
 export const featuredProducts: Product[] = [
   {
     slug: "chocolate-protein-shake",
+    image: "/images/product-shake.webp",
     name: "Chocolate Protein Shake",
     category: "Protein Shakes",
     priceCents: 700,
@@ -209,6 +223,7 @@ export const featuredProducts: Product[] = [
   },
   {
     slug: "iron-harbor-shaker",
+    image: "/images/product-shaker.webp",
     name: "Iron Harbor Shaker Bottle",
     category: "Shaker Bottles",
     priceCents: 1500,
@@ -217,6 +232,7 @@ export const featuredProducts: Product[] = [
   },
   {
     slug: "training-tee",
+    image: "/images/product-tee.webp",
     name: "Iron Harbor Training T-Shirt",
     category: "Apparel",
     priceCents: 2500,
@@ -226,6 +242,7 @@ export const featuredProducts: Product[] = [
   },
   {
     slug: "resistance-bands",
+    image: "/images/product-bands.webp",
     name: "Resistance Bands",
     category: "Gym Accessories",
     priceCents: 1800,
@@ -234,13 +251,13 @@ export const featuredProducts: Product[] = [
   },
 ];
 
-export const facilities: { name: string; photo: string; art: ArtVariant }[] = [
-  { name: "Strength Floor", photo: "Racks & platforms, wide angle", art: "ember" },
-  { name: "Cardio Deck", photo: "Treadmill row, dawn light", art: "tide" },
-  { name: "Functional Zone", photo: "Turf lane, sled, ropes", art: "flare" },
-  { name: "Group Studio", photo: "Studio with class mid-session", art: "dusk" },
-  { name: "Locker Rooms", photo: "Clean timber lockers, calm", art: "tide" },
-  { name: "Protein & Recovery Bar", photo: "Bar counter, shakes, neon", art: "ember" },
+export const facilities: { name: string; photo: string; art: ArtVariant; image?: string }[] = [
+  { name: "Strength Floor", image: "/images/facility-strength.webp", photo: "Racks & platforms, wide angle", art: "ember" },
+  { name: "Cardio Deck", image: "/images/facility-cardio.webp", photo: "Treadmill row, dawn light", art: "tide" },
+  { name: "Functional Zone", image: "/images/facility-functional.webp", photo: "Turf lane, sled, ropes", art: "flare" },
+  { name: "Group Studio", image: "/images/facility-studio.webp", photo: "Studio with class mid-session", art: "dusk" },
+  { name: "Locker Rooms", image: "/images/facility-lockers.webp", photo: "Clean timber lockers, calm", art: "tide" },
+  { name: "Protein & Recovery Bar", image: "/images/facility-bar.webp", photo: "Bar counter, shakes, neon", art: "ember" },
 ];
 
 /** Clearly-labelled sample testimonials — NOT real customer reviews. */

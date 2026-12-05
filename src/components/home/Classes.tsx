@@ -76,7 +76,7 @@ export function Classes() {
         {list.map((c) => (
           <li key={c.slug} className="w-[82vw] max-w-[340px] shrink-0 snap-start sm:w-[340px]">
             <article className="group relative h-[480px] overflow-hidden rounded-[var(--radius-card)] ring-1 ring-white/10">
-              <ArtFrame variant={c.art} note={c.photo} notePos="tl" className="absolute inset-0" />
+              <ArtFrame variant={c.art} note={c.photo} src={c.image} alt={`${c.name} class`} notePos="tl" className="absolute inset-0" />
               <div className="absolute inset-0 bg-gradient-to-t from-navy-950 via-navy-950/40 to-transparent" />
               <div className="absolute inset-x-0 bottom-0 z-10 p-6">
                 <p className="eyebrow text-orange">{c.category}</p>

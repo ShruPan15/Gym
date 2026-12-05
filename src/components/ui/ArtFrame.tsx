@@ -1,6 +1,7 @@
 import clsx from "clsx";
 import { Camera } from "lucide-react";
 import { site } from "@/config/site";
+import { asset } from "@/lib/asset";
 
 export type ArtVariant = "ember" | "tide" | "dusk" | "flare";
 
@@ -29,6 +30,8 @@ export function ArtFrame({
   children,
   noteTone = "light",
   notePos = "tl",
+  priority = false,
+  imgClassName,
 }: {
   variant?: ArtVariant;
   note?: string;
@@ -38,12 +41,14 @@ export function ArtFrame({
   children?: React.ReactNode;
   noteTone?: "light" | "dark";
   notePos?: "tl" | "tr" | "bl" | "br";
+  priority?: boolean;
+  imgClassName?: string;
 }) {
   return (
     <div className={clsx("grain isolate overflow-hidden bg-navy", !/\b(absolute|fixed)\b/.test(className ?? "") && "relative", className)}>
       {src ? (
         // eslint-disable-next-line @next/next/no-img-element
-        <img src={src} alt={alt} loading="lazy" className="absolute inset-0 h-full w-full object-cover" />
+        <img src={src.startsWith("/") ? asset(src) : src} alt={alt} loading={priority ? "eager" : "lazy"} className={clsx("absolute inset-0 h-full w-full object-cover transition-transform duration-[1400ms] ease-[var(--ease-brand)] group-hover:scale-105", imgClassName)} />
       ) : (
         <>
           <div

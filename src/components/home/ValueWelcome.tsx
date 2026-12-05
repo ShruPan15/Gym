@@ -63,11 +63,15 @@ export function Welcome() {
           <ArtFrame
             variant="ember"
             note="Coach guiding a beginner on the strength floor"
+            src="/images/welcome-coach.webp"
+            alt="A coach guiding a beginner through a kettlebell squat"
             className="aspect-[4/5] w-[86%] rounded-[var(--radius-card)]"
           />
           <ArtFrame
             variant="tide"
             note="Community high-five"
+            src="/images/welcome-community.webp"
+            alt="Two members high-fiving after a class"
             notePos="bl"
             className="absolute -bottom-10 right-0 aspect-square w-[46%] rounded-[var(--radius-card)] ring-8 ring-off-white"
           />

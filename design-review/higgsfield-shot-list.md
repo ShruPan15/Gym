@@ -62,3 +62,7 @@ Save each result with the **file name** shown; they go in `public/images/`.
 
 ## Next pages (later)
 About hero, contact/location, membership hero — to be listed when those pages are designed.
+
+---
+**Status (generated in Higgsfield):** every Home page image above, a 5-second hero film (Seedance 2.5) and the logo mark (Recraft V4.1, vector) are done and live.
+Files: `public/images/*.webp`, `public/video/hero.{webm,mp4}`, `public/images/logo-full.svg`.

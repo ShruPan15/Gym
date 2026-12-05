@@ -103,7 +103,7 @@ export function Trainers() {
           {trainers.map((t) => (
             <li key={t.slug}>
               <article className="group relative aspect-[3/4] overflow-hidden rounded-[var(--radius-card)] ring-1 ring-white/10">
-                <ArtFrame variant={t.art} note={t.photo} className="absolute inset-0 saturate-[.35] transition duration-700 group-hover:saturate-100" />
+                <ArtFrame variant={t.art} note={t.photo} src={t.image} alt={`${t.name}, ${t.specialty} coach (sample profile)`} className="absolute inset-0" imgClassName="object-top grayscale-[60%] group-hover:grayscale-0 group-focus-within:grayscale-0" />
                 <div className="absolute inset-0 bg-gradient-to-t from-navy-950/95 via-navy-950/20 to-transparent" />
                 <div className="absolute inset-x-3 bottom-3 z-10 rounded-[10px] p-4 transition-colors duration-500 group-hover:bg-orange group-focus-within:bg-orange">
                   <h3 className="display text-[30px] transition-colors group-hover:text-navy group-focus-within:text-navy">{t.name}</h3>

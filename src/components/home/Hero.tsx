@@ -1,4 +1,4 @@
-import { ArtFrame } from "@/components/ui/ArtFrame";
+import { asset } from "@/lib/asset";
 import { ButtonLink } from "@/components/ui/Button";
 import { classTypes, formatPrice, plans } from "@/config/data";
 
@@ -7,18 +7,25 @@ const from = formatPrice(Math.min(...plans.map((p) => p.priceCents)));
 export function Hero() {
   return (
     <section aria-labelledby="hero-title" className="relative isolate overflow-hidden bg-navy-950 text-white">
-      {/* Kinetic energy field */}
+      {/* Hero film (Higgsfield, Seedance 2.5) — muted, looping, poster for reduced motion */}
       <div aria-hidden className="grain absolute inset-0 -z-10">
-        <div
-          className="animate-drift absolute -right-[10%] top-[-10%] h-[120%] w-[85%] blur-3xl"
-          style={{
-            background:
-              "radial-gradient(45% 55% at 60% 45%, #ff6b00 0%, rgba(255,107,0,.75) 25%, rgba(255,107,0,.25) 55%, transparent 75%), radial-gradient(35% 40% at 30% 80%, #ff9a4d 0%, transparent 70%)",
-          }}
-        />
-        <div className="absolute inset-0 bg-[linear-gradient(90deg,#060e1a_0%,rgba(6,14,26,.92)_30%,rgba(6,14,26,.35)_65%,rgba(6,14,26,.55)_100%)]" />
-        <div className="streaks absolute inset-0 opacity-70 [mask-image:linear-gradient(90deg,transparent_35%,black_60%,transparent)]" />
-        <div className="absolute inset-x-0 bottom-0 h-40 bg-gradient-to-t from-navy-950 to-transparent" />
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src={asset("/video/hero-poster.webp")} alt="" className="absolute inset-0 h-full w-full object-cover object-[70%_50%]" />
+        <video
+          className="absolute inset-0 h-full w-full object-cover object-[70%_50%] motion-reduce:hidden"
+          autoPlay
+          muted
+          loop
+          playsInline
+          preload="auto"
+          poster={asset("/video/hero-poster.webp")}
+        >
+          <source src={asset("/video/hero.webm")} type="video/webm" />
+          <source src={asset("/video/hero.mp4")} type="video/mp4" />
+        </video>
+        <div className="absolute inset-0 bg-[linear-gradient(90deg,rgba(6,14,26,.95)_0%,rgba(6,14,26,.8)_35%,rgba(6,14,26,.15)_70%,rgba(6,14,26,.35)_100%)]" />
+        <div className="absolute inset-x-0 top-0 h-40 bg-gradient-to-b from-navy-950/80 to-transparent" />
+        <div className="absolute inset-x-0 bottom-0 h-48 bg-gradient-to-t from-navy-950 to-transparent" />
       </div>
 
       <div className="container-x relative grid min-h-[100svh] grid-cols-1 items-center gap-12 pb-36 pt-32 lg:grid-cols-12 lg:pb-40 lg:pt-36">
@@ -51,32 +58,6 @@ export function Hero() {
           </div>
         </div>
 
-        {/* Fanned photo stack (reference: kinetic portrait cards) */}
-        <div aria-hidden className="relative hidden h-[560px] lg:col-span-5 lg:block">
-          <ArtFrame
-            variant="flare"
-            note="Boxer, side profile"
-            notePos="bl"
-            className="absolute left-0 top-16 h-[380px] w-[230px] -rotate-[8deg] rounded-[18px] shadow-2xl ring-1 ring-white/10"
-          />
-          <ArtFrame
-            variant="dusk"
-            note="Yoga, calm light"
-            notePos="bl"
-            className="absolute right-0 top-24 h-[380px] w-[230px] rotate-[7deg] rounded-[18px] shadow-2xl ring-1 ring-white/10"
-          />
-          <ArtFrame
-            variant="ember"
-            note="Hero: athlete mid-lift, motion blur"
-            notePos="bl"
-            className="absolute left-1/2 top-0 h-[460px] w-[290px] -translate-x-1/2 rounded-[20px] shadow-[0_40px_80px_-20px_rgba(0,0,0,.8)] ring-1 ring-white/15"
-          >
-            <div className="absolute inset-x-4 bottom-12 z-10">
-              <p className="eyebrow text-white/70">Today · 6:00 AM</p>
-              <p className="display mt-1 text-4xl">Morning Strength</p>
-            </div>
-          </ArtFrame>
-        </div>
       </div>
 
       {/* Discipline rail (reference: timeline of pillars) */}
