@@ -4,13 +4,14 @@ import Link from "next/link";
 import { ArrowUpRight, CalendarDays, CreditCard, ShoppingBag, UserRound } from "lucide-react";
 import { buttonClass } from "@/components/ui/Button";
 import { MembershipCard } from "@/components/membership/MembershipCard";
+import { UpcomingBookings } from "@/components/dashboard/UpcomingBookings";
 import { formatPrice, planById, plans } from "@/config/data";
 import { useAuth } from "@/lib/auth/AuthProvider";
 import { formatDate } from "@/lib/membership/service";
 import { useBilling } from "@/lib/membership/useBilling";
 
 const quickActions = [
-  { label: "Book a Class", href: "/classes", icon: CalendarDays },
+  { label: "Book a Class", href: "/schedule", icon: CalendarDays },
   { label: "Choose a Membership", href: "/membership", icon: CreditCard },
   { label: "Shop Products", href: "/#shop", icon: ShoppingBag },
   { label: "Edit Profile", href: "/dashboard/profile", icon: UserRound },
@@ -109,11 +110,7 @@ export default function DashboardPage() {
 
       {/* Bookings & orders */}
       <div className="grid gap-5 md:grid-cols-2">
-        <Empty
-          title="Upcoming classes"
-          body="You haven't booked any classes yet. Explore the timetable and reserve a spot. Your bookings will appear here."
-          action={{ label: "Browse classes", href: "/classes" }}
-        />
+        <UpcomingBookings />
         <Empty
           title="Recent orders"
           body="No orders yet. Protein shakes, shakers and gear can be ordered online and collected at the front desk."
@@ -122,7 +119,7 @@ export default function DashboardPage() {
       </div>
 
       <p className="rounded-xl border border-dashed border-navy/20 px-5 py-4 text-sm text-muted">
-        Demo account: your details are stored only in this browser. Class bookings and shop orders arrive in the next phases of the build.
+        Demo account: your details are stored only in this browser. Shop orders arrive in the next phase of the build.
       </p>
     </div>
   );

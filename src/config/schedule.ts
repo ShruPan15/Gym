@@ -30,6 +30,7 @@ export const weeklySchedule: ScheduleSlot[] = [
   { days: [0, 2, 6], time: "19:45", classSlug: "core-mobility", title: "Core & Mobility", durationMin: 30, capacity: 18, trainerSlug: "maya-okafor" },
   { days: [5], time: "08:00", classSlug: "strength-training", title: "Weekend Strength", durationMin: 45, capacity: 15, trainerSlug: "maya-okafor" },
   { days: [5], time: "09:15", classSlug: "hiit", title: "Saturday HIIT", durationMin: 30, capacity: 20, trainerSlug: "daniel-reyes" },
+  { days: [5], time: "09:00", classSlug: "core-mobility", title: "Saturday Mobility", durationMin: 30, capacity: 18, trainerSlug: "priya-shah" },
   { days: [6], time: "09:00", classSlug: "yoga", title: "Sunday Slow Flow", durationMin: 60, capacity: 18, trainerSlug: "priya-shah" },
 ];
 
@@ -50,3 +51,15 @@ export const formatDays = (days: Weekday[]) => {
 
 export const slotsForClass = (slug: string) => weeklySchedule.filter((s) => s.classSlug === slug);
 export const slotsForTrainer = (slug: string) => weeklySchedule.filter((s) => s.trainerSlug === slug);
+
+/** Booking rules (demonstration values, easy to change). */
+export const bookingRules = {
+  /** How many days ahead each plan can book. Elite's longer window is its "priority booking". */
+  windowDays: { none: 7, basic: 7, plus: 7, elite: 14 } as const,
+  /** Pay-per-class (test mode) prices for classes not included in a member's plan. */
+  dropInCents: { standard: 1500, premium: 2000 } as const,
+  /** "Limited spots" badge threshold. */
+  limitedAt: 3,
+  /** Weeks of timetable visitors can browse ahead (including this week). */
+  weeksAhead: 3,
+};

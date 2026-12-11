@@ -20,9 +20,10 @@ export type PaymentStatus = "succeeded" | "declined" | "failed";
 
 export interface Payment {
   id: string; // test reference, e.g. pi_test_…
-  type: "membership";
+  type: "membership" | "drop-in";
   description: string;
-  planId: PlanId;
+  /** Set for membership payments. */
+  planId?: PlanId;
   amountCents: number;
   status: PaymentStatus;
   cardBrand: string;

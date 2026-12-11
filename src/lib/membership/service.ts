@@ -181,3 +181,34 @@ export const formatDate = (iso: string | Date, opts: Intl.DateTimeFormatOptions 
   new Date(iso).toLocaleDateString(undefined, opts);
 
 export type { Membership, Payment };
+
+/** Simulated pay-per-class charge. Only a successful payment should lead to a booking. */
+export async function chargeDropIn(userId: string, amountCents: number, description: string, cardNumber: string, idempotencyKey: string) {
+  if (inFlight.has(idempotencyKey)) throw new Error("duplicate_submission");
+  inFlight.add(idempotencyKey);
+  try {
+    await new Promise((r) => setTimeout(r, 1100));
+    const rec = getBilling(userId);
+    const id = `pi_test_${idempotencyKey}`;
+    const existing = rec.payments.find((p) => p.id === id);
+    if (existing) return existing;
+    const tc = testCards.find((t) => t.number === cardNumber);
+    const outcome: TestOutcome = tc?.outcome ?? "declined";
+    const payment: Payment = {
+      id,
+      type: "drop-in",
+      description,
+      amountCents,
+      status: outcome === "success" ? "succeeded" : outcome === "processing_error" ? "failed" : "declined",
+      cardBrand: tc?.brand ?? "Card",
+      cardLast4: cardNumber.slice(-4),
+      failureReason: outcome === "success" ? undefined : outcome.replace(/_/g, " "),
+      createdAt: new Date().toISOString(),
+    };
+    rec.payments = [payment, ...rec.payments];
+    save(userId, rec);
+    return payment;
+  } finally {
+    inFlight.delete(idempotencyKey);
+  }
+}

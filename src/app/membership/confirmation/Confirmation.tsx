@@ -19,9 +19,9 @@ export function Confirmation() {
   useEffect(() => window.scrollTo(0, 0), []);
   if (!ready || !user) return null;
 
-  const payment = payments.find((p) => p.id === id && p.status === "succeeded");
+  const payment = payments.find((p) => p.id === id && p.status === "succeeded" && p.type === "membership");
 
-  if (!payment || !membership) {
+  if (!payment || !payment.planId || !membership) {
     return (
       <section className="grid min-h-[100svh] place-items-center bg-navy-950 px-5 pt-24 text-white">
         <div className="max-w-lg text-center">

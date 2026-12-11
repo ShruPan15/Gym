@@ -8,15 +8,16 @@ import { useAuth } from "@/lib/auth/AuthProvider";
 import { useLogout } from "@/lib/auth/useLogout";
 
 const tabs = [
-  { label: "Overview", href: "/dashboard", icon: LayoutDashboard },
-  { label: "My Membership", href: "/dashboard/membership", icon: CreditCard },
-  { label: "Profile & Settings", href: "/dashboard/profile", icon: UserRound },
+  { label: "Overview", short: "Overview", href: "/dashboard", icon: LayoutDashboard },
+  { label: "My Membership", short: "Membership", href: "/dashboard/membership", icon: CreditCard },
+  { label: "My Bookings", short: "Bookings", href: "/dashboard/bookings", icon: CalendarDays },
+  { label: "Profile & Settings", short: "Profile", href: "/dashboard/profile", icon: UserRound },
 ];
 
 /** Mobile member navigation, per the brief: Dashboard, Book Classes, Membership, Profile. */
 const mobileNav = [
   { label: "Dashboard", href: "/dashboard", icon: LayoutDashboard },
-  { label: "Book", href: "/classes", icon: CalendarDays },
+  { label: "Book", href: "/schedule", icon: CalendarDays },
   { label: "Membership", href: "/dashboard/membership", icon: CreditCard },
   { label: "Profile", href: "/dashboard/profile", icon: UserRound },
 ];
@@ -49,12 +50,13 @@ export function DashboardShell({ children }: { children: React.ReactNode }) {
                     href={t.href}
                     aria-current={active ? "page" : undefined}
                     className={clsx(
-                      "inline-flex shrink-0 items-center gap-2 rounded-t-xl px-4 py-3.5 text-sm font-semibold transition",
+                      "inline-flex shrink-0 items-center gap-2 rounded-t-xl px-3 py-3.5 text-sm font-semibold transition sm:px-4",
                       active ? "bg-off-white text-navy" : "text-white/70 hover:bg-white/10 hover:text-white",
                     )}
                   >
                     <t.icon className="h-4 w-4" aria-hidden />
-                    {t.label}
+                    <span className="sm:hidden">{t.short}</span>
+                    <span className="hidden sm:inline">{t.label}</span>
                   </Link>
                 );
               })}
