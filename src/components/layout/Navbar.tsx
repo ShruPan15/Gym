@@ -46,7 +46,7 @@ export function Navbar() {
 
         <ul className="hidden items-center gap-1 lg:flex">
           {mainNav.map((item) => {
-            const active = pathname === item.href;
+            const active = item.href === "/" ? pathname === "/" : pathname === item.href || pathname.startsWith(item.href + "/");
             return (
               <li key={item.href}>
                 <Link
