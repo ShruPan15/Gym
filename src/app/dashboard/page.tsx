@@ -1,33 +1,23 @@
 "use client";
 
 import Link from "next/link";
-import { ArrowUpRight, CalendarDays, CreditCard, ShoppingBag, UserRound } from "lucide-react";
+import { ArrowUpRight, CalendarClock, CalendarDays, CreditCard, Package, ShoppingBag } from "lucide-react";
 import { buttonClass } from "@/components/ui/Button";
 import { MembershipCard } from "@/components/membership/MembershipCard";
 import { UpcomingBookings } from "@/components/dashboard/UpcomingBookings";
+import { RecentOrders } from "@/components/dashboard/RecentOrders";
 import { formatPrice, planById, plans } from "@/config/data";
 import { useAuth } from "@/lib/auth/AuthProvider";
 import { formatDate } from "@/lib/membership/service";
 import { useBilling } from "@/lib/membership/useBilling";
 
 const quickActions = [
-  { label: "Book a Class", href: "/schedule", icon: CalendarDays },
+  { label: "Book a Class", href: "/classes", icon: CalendarDays },
+  { label: "View Schedule", href: "/schedule", icon: CalendarClock },
   { label: "Choose a Membership", href: "/membership", icon: CreditCard },
-  { label: "Shop Products", href: "/#shop", icon: ShoppingBag },
-  { label: "Edit Profile", href: "/dashboard/profile", icon: UserRound },
+  { label: "Shop Products", href: "/shop", icon: ShoppingBag },
+  { label: "View Orders", href: "/dashboard/orders", icon: Package },
 ];
-
-function Empty({ title, body, action }: { title: string; body: string; action: { label: string; href: string } }) {
-  return (
-    <div className="flex h-full flex-col rounded-[var(--radius-card)] border border-dashed border-navy/20 bg-white p-7">
-      <h2 className="text-lg font-semibold text-navy">{title}</h2>
-      <p className="mt-2 flex-1 text-[15px] leading-relaxed text-muted">{body}</p>
-      <Link href={action.href} className="mt-6 inline-flex items-center gap-1 self-start font-semibold text-navy underline decoration-orange decoration-2 underline-offset-4 hover:text-orange-600">
-        {action.label} <ArrowUpRight className="h-4 w-4" aria-hidden />
-      </Link>
-    </div>
-  );
-}
 
 export default function DashboardPage() {
   const { user } = useAuth();
@@ -94,7 +84,7 @@ export default function DashboardPage() {
       {/* Quick actions */}
       <section aria-labelledby="qa-h">
         <h2 id="qa-h" className="text-sm font-semibold text-muted">Quick actions</h2>
-        <ul className="mt-4 grid grid-cols-2 gap-3 lg:grid-cols-4">
+        <ul className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
           {actions.map((a) => (
             <li key={a.label}>
               <Link href={a.href} className="group flex h-full items-center gap-3 rounded-xl bg-white p-4 ring-1 ring-navy/[0.06] transition hover:ring-navy/30 sm:p-5">
@@ -111,15 +101,11 @@ export default function DashboardPage() {
       {/* Bookings & orders */}
       <div className="grid gap-5 md:grid-cols-2">
         <UpcomingBookings />
-        <Empty
-          title="Recent orders"
-          body="No orders yet. Protein shakes, shakers and gear can be ordered online and collected at the front desk."
-          action={{ label: "Shop products", href: "/#shop" }}
-        />
+        <RecentOrders />
       </div>
 
       <p className="rounded-xl border border-dashed border-navy/20 px-5 py-4 text-sm text-muted">
-        Demo account: your details are stored only in this browser. Shop orders arrive in the next phase of the build.
+        Demo account: your details, membership, bookings and orders are stored only in this browser. Payments run in test mode.
       </p>
     </div>
   );

@@ -63,3 +63,7 @@ export function formatDay(day: DayKey, opts: Intl.DateTimeFormatOptions = { week
 
 export const tzLabel = (tz = GYM_TIME_ZONE) =>
   new Intl.DateTimeFormat("en-US", { timeZone: tz, timeZoneName: "short" }).formatToParts(new Date()).find((p) => p.type === "timeZoneName")?.value ?? tz;
+
+/** Formats an absolute time in the gym's time zone, e.g. "Fri, Dec 11, 2:55 PM". */
+export const formatGymDateTime = (t: string | number | Date, tz = GYM_TIME_ZONE) =>
+  new Date(t).toLocaleString(undefined, { timeZone: tz, weekday: "short", day: "numeric", month: "short", hour: "numeric", minute: "2-digit" });

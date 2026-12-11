@@ -1,5 +1,5 @@
 const { chromium } = require('playwright');
-const B = 'http://localhost:3000';
+const B = process.env.BASE || 'http://localhost:3000';
 let pass = 0, fail = 0;
 const vis = (l) => l.first().waitFor({ timeout: 5000 }).then(() => true).catch(() => false);
 const ok = (c, m) => { c ? pass++ : fail++; console.log((c ? 'PASS ' : 'FAIL ') + m); };

@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import clsx from "clsx";
-import { CalendarDays, CreditCard, LayoutDashboard, LogOut, UserRound } from "lucide-react";
+import { CalendarDays, CreditCard, LayoutDashboard, LogOut, ShoppingBag, UserRound } from "lucide-react";
 import { useAuth } from "@/lib/auth/AuthProvider";
 import { useLogout } from "@/lib/auth/useLogout";
 
@@ -11,6 +11,7 @@ const tabs = [
   { label: "Overview", short: "Overview", href: "/dashboard", icon: LayoutDashboard },
   { label: "My Membership", short: "Membership", href: "/dashboard/membership", icon: CreditCard },
   { label: "My Bookings", short: "Bookings", href: "/dashboard/bookings", icon: CalendarDays },
+  { label: "My Orders", short: "Orders", href: "/dashboard/orders", icon: ShoppingBag },
   { label: "Profile & Settings", short: "Profile", href: "/dashboard/profile", icon: UserRound },
 ];
 
@@ -19,6 +20,7 @@ const mobileNav = [
   { label: "Dashboard", href: "/dashboard", icon: LayoutDashboard },
   { label: "Book", href: "/schedule", icon: CalendarDays },
   { label: "Membership", href: "/dashboard/membership", icon: CreditCard },
+  { label: "Shop", href: "/shop", icon: ShoppingBag },
   { label: "Profile", href: "/dashboard/profile", icon: UserRound },
 ];
 
@@ -43,7 +45,7 @@ export function DashboardShell({ children }: { children: React.ReactNode }) {
           <div className="mt-8 flex items-end justify-between gap-4">
             <nav aria-label="Account" className="-mb-px flex gap-1 overflow-x-auto">
               {tabs.map((t) => {
-                const active = pathname === t.href;
+                const active = t.href === "/dashboard" ? pathname === t.href : pathname.startsWith(t.href);
                 return (
                   <Link
                     key={t.href}
@@ -75,7 +77,7 @@ export function DashboardShell({ children }: { children: React.ReactNode }) {
       <div className="container-x py-10 sm:py-14">{children}</div>
 
       <nav aria-label="Member" className="fixed inset-x-0 bottom-0 z-40 border-t border-navy/10 bg-white/95 backdrop-blur lg:hidden">
-        <ul className="grid grid-cols-4">
+        <ul className="grid grid-cols-5">
           {mobileNav.map((n) => {
             const active = pathname === n.href;
             return (

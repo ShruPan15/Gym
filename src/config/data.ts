@@ -9,58 +9,6 @@ export * from "./plans";
 export * from "./classes";
 export * from "./trainers";
 
-export interface Product {
-  slug: string;
-  name: string;
-  category: string;
-  priceCents: number;
-  art: ArtVariant;
-  photo: string;
-  options?: string;
-  image?: string;
-}
-
-export const featuredProducts: Product[] = [
-  {
-    slug: "chocolate-protein-shake",
-    image: "/images/product-shake.webp",
-    name: "Chocolate Protein Shake",
-    category: "Protein Shakes",
-    priceCents: 700,
-    art: "ember",
-    photo: "Shake cup on bar counter, condensation",
-    options: "3 flavours",
-  },
-  {
-    slug: "iron-harbor-shaker",
-    image: "/images/product-shaker.webp",
-    name: "Iron Harbor Shaker Bottle",
-    category: "Shaker Bottles",
-    priceCents: 1500,
-    art: "tide",
-    photo: "Navy shaker, orange logo, studio shot",
-  },
-  {
-    slug: "training-tee",
-    image: "/images/product-tee.webp",
-    name: "Iron Harbor Training T-Shirt",
-    category: "Apparel",
-    priceCents: 2500,
-    art: "dusk",
-    photo: "Folded tee flat-lay, navy",
-    options: "XS – XXL",
-  },
-  {
-    slug: "resistance-bands",
-    image: "/images/product-bands.webp",
-    name: "Resistance Bands",
-    category: "Gym Accessories",
-    priceCents: 1800,
-    art: "flare",
-    photo: "Band set coiled, top-down",
-  },
-];
-
 export const facilities: { name: string; photo: string; art: ArtVariant; image?: string }[] = [
   { name: "Strength Floor", image: "/images/facility-strength.webp", photo: "Racks & platforms, wide angle", art: "ember" },
   { name: "Cardio Deck", image: "/images/facility-cardio.webp", photo: "Treadmill row, dawn light", art: "tide" },

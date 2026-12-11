@@ -2,12 +2,13 @@
 
 import Link from "next/link";
 import clsx from "clsx";
-import { ArrowUpRight, Plus, Quote, Store } from "lucide-react";
+import { ArrowUpRight, Quote, Store } from "lucide-react";
 import { ArtFrame } from "@/components/ui/ArtFrame";
 import { buttonClass } from "@/components/ui/Button";
 import { SectionHeading } from "@/components/ui/SectionHeading";
-import { facilities, featuredProducts, formatPrice, sampleTestimonials } from "@/config/data";
-import { useCart } from "@/lib/cart";
+import { facilities, sampleTestimonials } from "@/config/data";
+import { products } from "@/config/products";
+import { ProductCard } from "@/components/shop/ProductCard";
 
 const bento = [
   "lg:col-span-7 lg:row-span-2 aspect-[4/3] lg:aspect-auto",
@@ -47,7 +48,6 @@ export function Facilities() {
 }
 
 export function Shop() {
-  const { add } = useCart();
   return (
     <section id="shop" aria-labelledby="shop-title" className="scroll-mt-20 bg-off-white py-24 sm:py-32">
       <div className="container-x">
@@ -63,31 +63,9 @@ export function Shop() {
         </div>
 
         <ul className="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-          {featuredProducts.map((p) => (
+          {products.filter((p) => p.featured).map((p) => (
             <li key={p.slug}>
-              <article className="group flex h-full flex-col rounded-[var(--radius-card)] bg-white p-3 ring-1 ring-navy/[0.06] transition-shadow duration-500 hover:shadow-[0_30px_60px_-30px_rgba(11,23,40,.35)]">
-                <Link href={`/shop/${p.slug}`} className="relative block overflow-hidden rounded-[10px]" aria-label={`View ${p.name}`}>
-                  <ArtFrame variant={p.art} note={p.photo} src={p.image} alt={p.name} className="aspect-square" />
-                  <span className="absolute bottom-3 left-3 z-10 rounded-full bg-white px-2.5 py-1 text-[11px] font-semibold text-navy">{p.category}</span>
-                </Link>
-                <div className="flex flex-1 flex-col px-2 pb-1 pt-5">
-                  <h3 className="font-semibold leading-snug text-navy">
-                    <Link href={`/shop/${p.slug}`} className="hover:text-orange-600">{p.name}</Link>
-                  </h3>
-                  {p.options && <p className="mt-1 text-[13px] text-muted">{p.options}</p>}
-                  <div className="mt-auto flex items-center justify-between pt-5">
-                    <p className="display text-[32px] text-navy">{formatPrice(p.priceCents)}</p>
-                    <button
-                      type="button"
-                      onClick={() => add({ slug: p.slug, name: p.name, priceCents: p.priceCents })}
-                      className="inline-flex h-11 items-center gap-1.5 rounded-full bg-navy pl-3.5 pr-4 text-[13px] font-semibold text-white transition hover:bg-orange hover:text-navy active:scale-95"
-                      aria-label={`Add ${p.name} to cart`}
-                    >
-                      <Plus className="h-4 w-4" aria-hidden /> Add to Cart
-                    </button>
-                  </div>
-                </div>
-              </article>
+              <ProductCard p={p} />
             </li>
           ))}
         </ul>
