@@ -1,4 +1,4 @@
-:HL["/Gym/_next/static/chunks/15qi3pce09y0i.css","style"]
+:HL["/Gym/_next/static/chunks/2ia57lwdl7dpb.css","style"]
 2:[["children",{"s":"__PAGE__","h":160}]]
 1:[["children",{"s":"/_not-found","h":64,"c":"$Q2"}]]
-0:{"b":"5wcuoxfbdi8Vc1RdAgMGz","t":{"t":{"s":"","h":16,"c":"$Q1"}}}
+0:{"b":"t6359vhyUc5IxYLmVrqHu","t":{"t":{"s":"","h":16,"c":"$Q1"}}}

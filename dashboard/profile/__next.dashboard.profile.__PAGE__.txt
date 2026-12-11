@@ -1,13 +1,13 @@
 2:"$Sreact.fragment"
-3:"/Gym/_next/static/chunks/3-2-jt4nocrnj.js"
-4:"/Gym/_next/static/chunks/2_rad_51kkd-7.js"
+3:"/Gym/_next/static/chunks/2um14f19njixh.js"
+4:"/Gym/_next/static/chunks/16gp_pptlm8aw.js"
 5:"/Gym/_next/static/chunks/0e62yl1brul6a.js"
 6:I[53545,["$3","$4","$5"],"RequireAuth"]
 7:I[62171,["$3","$4","$5"],"DashboardShell"]
 8:I[39756,["$3","$4"],"default"]
 9:I[37457,["$3","$4"],"default"]
 10:I[47257,["$3","$4"],"ClientPageRoot"]
-11:"/Gym/_next/static/chunks/308nw-0u93qo7.js"
+11:"/Gym/_next/static/chunks/0bsm0kziw8pns.js"
 12:I[97251,["$3","$4","$5","$11"],"default"]
 15:I[97367,["$3","$4"],"OutletBoundary"]
 16:"$Sreact.suspense"
@@ -19,10 +19,10 @@
 b:X
 e:X
 e:C
-f:[["children",{"s":"__PAGE__","h":160,"d":{"r":["$","$2","c",{"children":[["$","$L10",null,{"Component":"$12","serverProvidedParams":{"searchParams":{},"params":{},"promises":["$@13","$@14"]}}],[["$","script","script-0",{"src":"/Gym/_next/static/chunks/308nw-0u93qo7.js","async":true}]],["$","$L15",null,{"children":["$","$16",null,{"name":"Next.MetadataOutlet","children":"$@17"}]}]]}],"p":"$@18","v":null,"s":"$b"}}]]
+f:[["children",{"s":"__PAGE__","h":160,"d":{"r":["$","$2","c",{"children":[["$","$L10",null,{"Component":"$12","serverProvidedParams":{"searchParams":{},"params":{},"promises":["$@13","$@14"]}}],[["$","script","script-0",{"src":"/Gym/_next/static/chunks/0bsm0kziw8pns.js","async":true}]],["$","$L15",null,{"children":["$","$16",null,{"name":"Next.MetadataOutlet","children":"$@17"}]}]]}],"p":"$@18","v":null,"s":"$b"}}]]
 c:[["children",{"s":"profile","h":96,"d":{"r":["$","$2","c",{"children":[null,["$","$L8",null,{"parallelRouterKey":"children","template":["$","$L9",null,{}]}]]}],"p":"$@d","v":"$e","s":"$b"},"c":"$Qf"}]]
 1:[["children",{"s":"dashboard","h":64,"d":{"r":["$","$2","c",{"children":[[["$","script","script-0",{"src":"/Gym/_next/static/chunks/0e62yl1brul6a.js","async":true}]],["$","$L6",null,{"children":["$","$L7",null,{"children":["$","$L8",null,{"parallelRouterKey":"children","template":["$","$L9",null,{}]}]}]}]]}],"p":"$@a","v":null,"s":"$b"},"c":"$Qc"}]]
-0:{"t":{"t":{"s":"","h":16,"c":"$Q1"},"h":{"r":["$","$2","h",{"children":[null,["$","$L1a",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}]]}],["$","$L1c",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$16",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"My Account · Iron Harbor Fitness"}],["$","meta","1",{"name":"description","content":"Train with purpose, build confidence and become your strongest self at Iron Harbor Fitness."}],["$","meta","2",{"name":"robots","content":"noindex, nofollow"}],["$","meta","3",{"property":"og:title","content":"Iron Harbor Fitness"}],["$","meta","4",{"property":"og:description","content":"Train with purpose, build confidence and become your strongest self at Iron Harbor Fitness."}],["$","meta","5",{"property":"og:type","content":"website"}],["$","meta","6",{"name":"twitter:card","content":"summary"}],["$","meta","7",{"name":"twitter:title","content":"Iron Harbor Fitness"}],["$","meta","8",{"name":"twitter:description","content":"Train with purpose, build confidence and become your strongest self at Iron Harbor Fitness."}],["$","link","9",{"rel":"icon","href":"/Gym/favicon.svg"}],["$","$L1d","10",{}]]}]}],null]}],["$","meta",null,{"name":"next-size-adjust","content":""}]]}],"p":"$@1e","v":null,"s":"$b"}},"u":"$@1f","b":"5wcuoxfbdi8Vc1RdAgMGz"}
+0:{"t":{"t":{"s":"","h":16,"c":"$Q1"},"h":{"r":["$","$2","h",{"children":[null,["$","$L1a",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}]]}],["$","$L1c",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$16",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"My Account · Iron Harbor Fitness"}],["$","meta","1",{"name":"description","content":"Train with purpose, build confidence and become your strongest self at Iron Harbor Fitness."}],["$","meta","2",{"name":"robots","content":"noindex, nofollow"}],["$","meta","3",{"property":"og:title","content":"Iron Harbor Fitness"}],["$","meta","4",{"property":"og:description","content":"Train with purpose, build confidence and become your strongest self at Iron Harbor Fitness."}],["$","meta","5",{"property":"og:type","content":"website"}],["$","meta","6",{"name":"twitter:card","content":"summary"}],["$","meta","7",{"name":"twitter:title","content":"Iron Harbor Fitness"}],["$","meta","8",{"name":"twitter:description","content":"Train with purpose, build confidence and become your strongest self at Iron Harbor Fitness."}],["$","link","9",{"rel":"icon","href":"/Gym/favicon.svg"}],["$","$L1d","10",{}]]}]}],null]}],["$","meta",null,{"name":"next-size-adjust","content":""}]]}],"p":"$@1e","v":null,"s":"$b"}},"u":"$@1f","b":"t6359vhyUc5IxYLmVrqHu"}
 13:{}
 14:"$f:0:1:d:r:props:children:0:props:serverProvidedParams:params"
 17:null
