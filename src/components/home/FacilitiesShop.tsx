@@ -49,7 +49,7 @@ export function Facilities() {
 export function Shop() {
   const { add } = useCart();
   return (
-    <section aria-labelledby="shop-title" className="bg-off-white py-24 sm:py-32">
+    <section id="shop" aria-labelledby="shop-title" className="scroll-mt-20 bg-off-white py-24 sm:py-32">
       <div className="container-x">
         <div className="flex flex-col justify-between gap-8 lg:flex-row lg:items-end">
           <SectionHeading index="07" eyebrow="Shop" title={<span id="shop-title">Fuel your</span>} accent="fitness." />

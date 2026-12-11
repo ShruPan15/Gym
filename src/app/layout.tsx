@@ -5,6 +5,7 @@ import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { CartToast } from "@/components/layout/Toast";
 import { CartProvider } from "@/lib/cart";
+import { AuthProvider } from "@/lib/auth/AuthProvider";
 import { site } from "@/config/site";
 
 const barlow = Barlow_Condensed({ subsets: ["latin"], weight: ["500", "600", "700", "800"], style: ["normal", "italic"], variable: "--font-barlow" });
@@ -21,12 +22,14 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="en" className={`${barlow.variable} ${inter.variable}`}>
       <body>
-        <CartProvider>
-          <Navbar />
-          <main id="main">{children}</main>
-          <Footer />
-          <CartToast />
-        </CartProvider>
+        <AuthProvider>
+          <CartProvider>
+            <Navbar />
+            <main id="main">{children}</main>
+            <Footer />
+            <CartToast />
+          </CartProvider>
+        </AuthProvider>
       </body>
     </html>
   );

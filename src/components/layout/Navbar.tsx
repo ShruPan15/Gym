@@ -4,7 +4,8 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import clsx from "clsx";
-import { Menu, ShoppingBag, UserRound, X, ArrowUpRight } from "lucide-react";
+import { Menu, ShoppingBag, X, ArrowUpRight } from "lucide-react";
+import { AccountMenu, MobileAccountActions } from "./AccountMenu";
 import { Logo } from "@/components/ui/Logo";
 import { mainNav } from "@/config/site";
 import { useCart } from "@/lib/cart";
@@ -82,13 +83,7 @@ export function Navbar() {
               {count}
             </span>
           </Link>
-          <Link
-            href="/login"
-            className="hidden h-11 items-center gap-2 rounded-xl px-3 text-[13.5px] font-medium text-white/85 transition hover:bg-white/10 hover:text-white sm:inline-flex"
-          >
-            <UserRound className="h-[18px] w-[18px]" aria-hidden />
-            Log in
-          </Link>
+          <AccountMenu />
           <Link
             href="/membership"
             className="group hidden h-10 items-center gap-1.5 rounded-xl bg-orange px-3.5 text-[13px] min-[370px]:inline-flex sm:h-11 sm:px-5 sm:text-[13.5px] whitespace-nowrap font-semibold text-navy transition hover:bg-orange-300"
@@ -128,14 +123,7 @@ export function Navbar() {
             </li>
           ))}
         </ul>
-        <div className="mt-3 grid grid-cols-2 gap-2">
-          <Link href="/login" onClick={() => setOpen(false)} className="grid h-12 place-items-center rounded-xl border border-white/20 font-semibold text-white">
-            Log in
-          </Link>
-          <Link href="/membership" onClick={() => setOpen(false)} className="grid h-12 place-items-center rounded-xl bg-orange font-semibold text-navy">
-            Join Now
-          </Link>
-        </div>
+        <MobileAccountActions onNavigate={() => setOpen(false)} />
       </div>
     </header>
   );
