@@ -186,3 +186,57 @@ export function SubmitButton({ loading, children, loadingText, className }: { lo
     </button>
   );
 }
+
+export function TextArea({
+  label,
+  error,
+  hint,
+  id,
+  className,
+  maxLength,
+  value,
+  ...rest
+}: React.TextareaHTMLAttributes<HTMLTextAreaElement> & { label: string; error?: React.ReactNode; hint?: React.ReactNode; value: string }) {
+  const auto = useId();
+  const fid = id ?? auto;
+  return (
+    <div className={className}>
+      <label htmlFor={fid} className="mb-1.5 flex items-baseline justify-between text-sm font-semibold text-navy">
+        {label}
+        {maxLength && <span className="text-xs font-normal text-muted" aria-live="polite">{value.length} / {maxLength}</span>}
+      </label>
+      <textarea
+        id={fid}
+        value={value}
+        maxLength={maxLength}
+        aria-invalid={!!error}
+        aria-describedby={[error && `${fid}-err`, hint && `${fid}-hint`].filter(Boolean).join(" ") || undefined}
+        className={clsx(inputClass(error), "h-auto min-h-[150px] py-3 leading-relaxed")}
+        {...rest}
+      />
+      {hint && !error && <p id={`${fid}-hint`} className="mt-1.5 text-[13px] text-muted">{hint}</p>}
+      <FieldError id={`${fid}-err`} error={error} />
+    </div>
+  );
+}
+
+export function SelectField({
+  label,
+  error,
+  id,
+  className,
+  children,
+  ...rest
+}: React.SelectHTMLAttributes<HTMLSelectElement> & { label: string; error?: React.ReactNode }) {
+  const auto = useId();
+  const fid = id ?? auto;
+  return (
+    <div className={className}>
+      <label htmlFor={fid} className="mb-1.5 block text-sm font-semibold text-navy">{label}</label>
+      <select id={fid} aria-invalid={!!error} aria-describedby={error ? `${fid}-err` : undefined} className={clsx(inputClass(error), "pr-10")} {...rest}>
+        {children}
+      </select>
+      <FieldError id={`${fid}-err`} error={error} />
+    </div>
+  );
+}

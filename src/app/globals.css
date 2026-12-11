@@ -107,3 +107,9 @@
     scroll-behavior: auto !important;
   }
 }
+
+/* Long-form policy text */
+.legal ul { list-style: disc; padding-left: 1.25rem; }
+.legal ul > li + li { margin-top: 0.4rem; }
+.legal a { font-weight: 600; color: var(--color-navy); text-decoration: underline; text-decoration-color: var(--color-orange); text-underline-offset: 3px; }
+.legal strong { color: var(--color-navy); }
