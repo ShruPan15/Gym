@@ -3,8 +3,11 @@
 import Link from "next/link";
 import { ArrowUpRight, CalendarDays, CreditCard, ShoppingBag, UserRound } from "lucide-react";
 import { buttonClass } from "@/components/ui/Button";
-import { formatPrice, plans } from "@/config/data";
+import { MembershipCard } from "@/components/membership/MembershipCard";
+import { formatPrice, planById, plans } from "@/config/data";
 import { useAuth } from "@/lib/auth/AuthProvider";
+import { formatDate } from "@/lib/membership/service";
+import { useBilling } from "@/lib/membership/useBilling";
 
 const quickActions = [
   { label: "Book a Class", href: "/classes", icon: CalendarDays },
@@ -27,12 +30,35 @@ function Empty({ title, body, action }: { title: string; body: string; action: {
 
 export default function DashboardPage() {
   const { user } = useAuth();
-  if (!user) return null;
+  const { ready, membership: m } = useBilling();
+  if (!user || !ready) return null;
+  const actions = m
+    ? quickActions.map((a) => (a.href === "/membership" ? { ...a, label: "Manage Membership", href: "/dashboard/membership" } : a))
+    : quickActions;
   const since = new Date(user.createdAt).toLocaleDateString(undefined, { month: "long", year: "numeric" });
 
   return (
     <div className="space-y-10">
       {/* Membership status */}
+      {m ? (
+        <section aria-labelledby="membership-h" className="grid items-center gap-8 rounded-[20px] bg-white p-6 ring-1 ring-navy/[0.06] sm:p-8 lg:grid-cols-12">
+          <MembershipCard membership={m} name={`${user.firstName} ${user.lastName}`} className="lg:col-span-5" />
+          <div className="lg:col-span-6 lg:col-start-7">
+            <p className="text-sm font-semibold text-orange-600">Your membership</p>
+            <h2 id="membership-h" className="display mt-2 text-5xl text-navy">{planById(m.planId).name}</h2>
+            <dl className="mt-5 grid grid-cols-2 gap-4 text-[15px]">
+              <div><dt className="text-muted">Status</dt><dd className="font-semibold text-navy">{m.status === "active" ? "Active" : "Cancelled"}</dd></div>
+              <div><dt className="text-muted">Membership ID</dt><dd className="font-mono text-sm font-semibold text-navy">{m.memberId}</dd></div>
+              <div><dt className="text-muted">Monthly cost</dt><dd className="font-semibold text-navy">{formatPrice(planById(m.planId).priceCents)}</dd></div>
+              <div><dt className="text-muted">{m.status === "active" ? "Next billing" : "Access until"}</dt><dd className="font-semibold text-navy">{formatDate(m.nextBillingDate)}</dd></div>
+            </dl>
+            {m.pendingPlanId && <p className="mt-4 text-sm text-muted">Switching to {planById(m.pendingPlanId).name} on {formatDate(m.nextBillingDate)}.</p>}
+            <Link href="/dashboard/membership" className={buttonClass("dark", "md", "mt-6")}>
+              Manage Membership <ArrowUpRight className="h-4 w-4" aria-hidden />
+            </Link>
+          </div>
+        </section>
+      ) : (
       <section aria-labelledby="membership-h" className="grain relative overflow-hidden rounded-[20px] bg-navy p-8 text-white sm:p-10">
         <div aria-hidden className="absolute -right-24 -top-24 h-72 w-72 rounded-full bg-orange/30 blur-3xl" />
         <div className="relative grid gap-8 lg:grid-cols-12 lg:items-center">
@@ -62,11 +88,13 @@ export default function DashboardPage() {
         </div>
       </section>
 
+      )}
+
       {/* Quick actions */}
       <section aria-labelledby="qa-h">
         <h2 id="qa-h" className="text-sm font-semibold text-muted">Quick actions</h2>
         <ul className="mt-4 grid grid-cols-2 gap-3 lg:grid-cols-4">
-          {quickActions.map((a) => (
+          {actions.map((a) => (
             <li key={a.label}>
               <Link href={a.href} className="group flex h-full items-center gap-3 rounded-xl bg-white p-4 ring-1 ring-navy/[0.06] transition hover:ring-navy/30 sm:p-5">
                 <span className="grid h-10 w-10 shrink-0 place-items-center rounded-lg bg-navy text-orange">
@@ -94,7 +122,7 @@ export default function DashboardPage() {
       </div>
 
       <p className="rounded-xl border border-dashed border-navy/20 px-5 py-4 text-sm text-muted">
-        Demo account: your details are stored only in this browser. Membership, bookings and orders arrive in the next phases of the build.
+        Demo account: your details are stored only in this browser. Class bookings and shop orders arrive in the next phases of the build.
       </p>
     </div>
   );

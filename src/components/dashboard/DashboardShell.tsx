@@ -9,6 +9,7 @@ import { useLogout } from "@/lib/auth/useLogout";
 
 const tabs = [
   { label: "Overview", href: "/dashboard", icon: LayoutDashboard },
+  { label: "My Membership", href: "/dashboard/membership", icon: CreditCard },
   { label: "Profile & Settings", href: "/dashboard/profile", icon: UserRound },
 ];
 
@@ -16,7 +17,7 @@ const tabs = [
 const mobileNav = [
   { label: "Dashboard", href: "/dashboard", icon: LayoutDashboard },
   { label: "Book", href: "/classes", icon: CalendarDays },
-  { label: "Membership", href: "/membership", icon: CreditCard },
+  { label: "Membership", href: "/dashboard/membership", icon: CreditCard },
   { label: "Profile", href: "/dashboard/profile", icon: UserRound },
 ];
 

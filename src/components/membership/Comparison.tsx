@@ -1,10 +1,9 @@
 "use client";
 
 import { useState } from "react";
-import Link from "next/link";
 import clsx from "clsx";
 import { Check, Minus } from "lucide-react";
-import { buttonClass } from "@/components/ui/Button";
+import { PlanCta } from "./PlanCta";
 import { comparison, formatPrice, plans, type PlanId } from "@/config/data";
 
 function Value({ v, dark = false }: { v: boolean | string; dark?: boolean }) {
@@ -76,9 +75,7 @@ export function Comparison() {
               <td className="px-6 py-6" />
               {plans.map((p) => (
                 <td key={p.id} className={clsx("px-4 py-6 text-center", p.recommended && "bg-navy/[0.04]")}>
-                  <Link href={`/membership/checkout?plan=${p.id}`} className={buttonClass(p.recommended ? "primary" : "ghost", "md", "w-full")}>
-                    Choose {p.name}
-                  </Link>
+                  <PlanCta planId={p.id} hot={!!p.recommended} onDark={false} size="md" className="w-full" />
                 </td>
               ))}
             </tr>
@@ -125,9 +122,7 @@ export function Comparison() {
             </div>
           ))}
           <div className="p-5">
-            <Link href={`/membership/checkout?plan=${selected.id}`} className={buttonClass(selected.recommended ? "primary" : "dark", "lg", "w-full")}>
-              Choose {selected.name}
-            </Link>
+            <PlanCta planId={selected.id} hot={!!selected.recommended} onDark={false} className="w-full" />
           </div>
         </div>
       </div>

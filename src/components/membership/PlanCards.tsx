@@ -1,7 +1,6 @@
-import Link from "next/link";
 import clsx from "clsx";
 import { Check, Sparkles } from "lucide-react";
-import { buttonClass } from "@/components/ui/Button";
+import { PlanCta } from "./PlanCta";
 import { formatPrice, plans } from "@/config/data";
 
 /** The three membership pricing cards. Plus is emphasised as best value. */
@@ -51,13 +50,7 @@ export function PlanCards({ className, showIdealFor = false }: { className?: str
                 ))}
               </ul>
             </div>
-            <Link
-              href={`/membership/checkout?plan=${p.id}`}
-              className={buttonClass(hot ? "primary" : "ghost", "lg", "relative mt-10 w-full")}
-              aria-label={`Choose ${p.name} membership, ${formatPrice(p.priceCents)} per month`}
-            >
-              Choose {p.name}
-            </Link>
+            <PlanCta planId={p.id} hot={hot} />
           </li>
         );
       })}

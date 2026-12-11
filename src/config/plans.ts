@@ -3,6 +3,9 @@
  * benefits and rules are PROPOSED demonstration content (easy to edit here).
  * Prices are integer cents.
  */
+export const formatPrice = (cents: number) =>
+  `$${(cents / 100).toFixed(cents % 100 === 0 ? 0 : 2)}`;
+
 export type PlanId = "basic" | "plus" | "elite";
 export type ClassTier = "standard" | "premium";
 

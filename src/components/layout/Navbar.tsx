@@ -9,10 +9,12 @@ import { AccountMenu, MobileAccountActions } from "./AccountMenu";
 import { Logo } from "@/components/ui/Logo";
 import { mainNav } from "@/config/site";
 import { useCart } from "@/lib/cart";
+import { useBilling } from "@/lib/membership/useBilling";
 
 export function Navbar() {
   const pathname = usePathname();
   const { count } = useCart();
+  const member = !!useBilling().membership;
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
 
@@ -85,10 +87,10 @@ export function Navbar() {
           </Link>
           <AccountMenu />
           <Link
-            href="/membership"
+            href={member ? "/classes" : "/membership"}
             className="group hidden h-10 items-center gap-1.5 rounded-xl bg-orange px-3.5 text-[13px] min-[370px]:inline-flex sm:h-11 sm:px-5 sm:text-[13.5px] whitespace-nowrap font-semibold text-navy transition hover:bg-orange-300"
           >
-            Join Now
+            {member ? "Book a Class" : "Join Now"}
             <ArrowUpRight className="hidden h-4 w-4 transition-transform group-hover:rotate-45 sm:block" aria-hidden />
           </Link>
           <button
