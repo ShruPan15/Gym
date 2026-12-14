@@ -32,7 +32,7 @@ const ok = (c, m) => { c ? pass++ : fail++; console.log((c ? 'PASS ' : 'FAIL ') 
   await p.getByRole('button', { name: 'Clear search' }).click();
   await p.getByRole('button', { name: 'Classes and booking' }).click(); ok((await p.locator('details').count()) === 5, 'topic filter');
   await p.getByText('How far ahead can I book?').click(); ok(await vis(p.getByText('up to 14 days ahead')), 'answer expands and reflects configured booking rules');
-  ok(await p.locator('script[type="application/ld+json"]').count() === 1, 'FAQPage structured data present');
+  ok((await p.locator('script[type="application/ld+json"]').allTextContents()).some(t => t.includes('"FAQPage"')), 'FAQPage structured data present');
 
   // Policy pages
   for (const [path, h] of [['/privacy', 'Privacy'], ['/terms', 'Terms'], ['/membership-policy', 'Membership'], ['/cancellation-policy', 'Cancellation']]) {

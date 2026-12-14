@@ -57,7 +57,7 @@ export function Footer() {
 
         <nav aria-label="Footer" className="grid grid-cols-2 gap-8 sm:grid-cols-3 lg:col-span-5">
           <div>
-            <h3 className="eyebrow text-white/45">Explore</h3>
+            <h3 className="eyebrow text-white/60">Explore</h3>
             <ul className="mt-5 space-y-3 text-[15px]">
               {mainNav.slice(1).map((l) => (
                 <li key={l.href}>
@@ -67,12 +67,12 @@ export function Footer() {
             </ul>
           </div>
           <div>
-            <h3 className="eyebrow text-white/45">Membership</h3>
+            <h3 className="eyebrow text-white/60">Membership</h3>
             <ul className="mt-5 space-y-3 text-[15px]">
               {plans.map((p) => (
                 <li key={p.id}>
                   <Link href={`/membership?plan=${p.id}`} className="text-white/80 transition hover:text-orange">
-                    {p.name} <span className="text-white/40">· {formatPrice(p.priceCents)}/mo</span>
+                    {p.name} <span className="text-white/60">· {formatPrice(p.priceCents)}/mo</span>
                   </Link>
                 </li>
               ))}
@@ -81,12 +81,12 @@ export function Footer() {
             </ul>
           </div>
           <div className="col-span-2 sm:col-span-1">
-            <h3 className="eyebrow text-white/45">Opening Hours</h3>
+            <h3 className="eyebrow text-white/60">Opening Hours</h3>
             <ul className="mt-5 space-y-3 text-[15px]">
               {site.hours.map((h) => (
                 <li key={h.days} className="flex flex-col">
                   <span className="text-white/80">{h.days}</span>
-                  <span className="text-white/45">{h.time}</span>
+                  <span className="text-white/60">{h.time}</span>
                 </li>
               ))}
             </ul>
@@ -94,7 +94,7 @@ export function Footer() {
         </nav>
 
         <div className="lg:col-span-3">
-          <h3 className="eyebrow text-white/45">Visit</h3>
+          <h3 className="eyebrow text-white/60">Visit</h3>
           <ul className="mt-5 space-y-4 text-[15px] text-white/80">
             <li className="flex gap-3"><MapPin className="mt-0.5 h-4 w-4 shrink-0 text-orange" aria-hidden />{site.contact.address}</li>
             <li className="flex gap-3"><Phone className="mt-0.5 h-4 w-4 shrink-0 text-orange" aria-hidden />{site.contact.phone}</li>
@@ -104,12 +104,15 @@ export function Footer() {
         </div>
       </div>
 
-      <div aria-hidden className="display pointer-events-none select-none whitespace-nowrap text-center text-[19vw] leading-[0.75] text-white/[0.04]">
-        Iron Harbor
-      </div>
+      {/* Decorative wordmark drawn as SVG (not text), so it doesn't read as low-contrast content */}
+      <svg aria-hidden viewBox="0 0 1000 170" className="pointer-events-none block w-full select-none" preserveAspectRatio="xMidYMax meet">
+        <text x="500" y="160" textAnchor="middle" className="font-display" fontSize="210" fontWeight="800" fill="rgba(255,255,255,0.04)" style={{ textTransform: "uppercase", letterSpacing: "-0.01em" }}>
+          IRON HARBOR
+        </text>
+      </svg>
 
       <div className="border-t border-white/10">
-        <div className="container-x flex flex-col gap-3 py-6 text-[13px] text-white/45 sm:flex-row sm:items-center sm:justify-between">
+        <div className="container-x flex flex-col gap-3 py-6 text-[13px] text-white/60 sm:flex-row sm:items-center sm:justify-between">
           <p>© {new Date().getFullYear()} Iron Harbor Fitness. All rights reserved.</p>
           <ul className="flex flex-wrap gap-x-6 gap-y-2">
             <li><Link href="/privacy" className="hover:text-white">Privacy Policy</Link></li>

@@ -9,7 +9,7 @@ import type { ClassType } from "@/config/data";
 export function ClassCard({ c, className, showTier = false }: { c: ClassType; className?: string; showTier?: boolean }) {
   return (
     <article className={clsx("group relative h-[480px] overflow-hidden rounded-[var(--radius-card)] text-white ring-1 ring-white/10", className)}>
-      <ArtFrame variant={c.art} note={c.photo} src={c.image} alt={`${c.name} class`} notePos="tl" className="absolute inset-0" />
+      <ArtFrame variant={c.art} note={c.photo} src={c.image} alt={`${c.name} class`} sizes="(min-width: 640px) 400px, 85vw" notePos="tl" className="absolute inset-0" />
       <div className="absolute inset-0 bg-gradient-to-t from-navy-950 via-navy-950/40 to-transparent" />
       {showTier && <TierBadge tier={c.tier} className="absolute left-4 top-4 z-10" />}
       <div className="absolute inset-x-0 bottom-0 z-10 p-6">

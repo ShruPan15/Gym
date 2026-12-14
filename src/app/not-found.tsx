@@ -15,7 +15,9 @@ export default function NotFound() {
   return (
     <section className="grain relative isolate flex min-h-[100svh] items-center overflow-hidden bg-navy-950 text-white">
       <div aria-hidden className="absolute -right-40 top-10 -z-10 h-[560px] w-[760px] rounded-full bg-orange/25 blur-3xl" />
-      <p aria-hidden className="display pointer-events-none absolute -bottom-10 right-0 -z-10 select-none text-[38vw] leading-none text-white/[0.04]">404</p>
+      <svg aria-hidden viewBox="0 0 600 260" className="pointer-events-none absolute -bottom-6 right-0 -z-10 w-[70vw] select-none">
+        <text x="600" y="250" textAnchor="end" className="font-display" fontSize="330" fontWeight="800" fill="rgba(255,255,255,0.04)">404</text>
+      </svg>
       <div className="container-x py-36">
         <p className="eyebrow flex items-center gap-2 text-orange">
           <span className="h-1.5 w-1.5 rounded-full bg-orange" aria-hidden /> Error 404

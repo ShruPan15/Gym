@@ -21,24 +21,24 @@ const cartCount = (p) => p.getByRole('link', { name: /^Cart, / }).getAttribute('
   await p.getByLabel('In stock only').check(); ok(!(await p.locator('article', { hasText: 'Duffel' }).count()), 'in-stock filter hides out-of-stock duffel');
 
   // 2. Product pages: out of stock, sizes, quantity limits
-  await p.goto(B + '/shop/gym-duffel-bag'); ok(await vis(p.getByText('Out of stock')) && !(await p.getByRole('button', { name: 'Add to Cart' }).count()), 'out-of-stock product cannot be added');
+  await p.goto(B + '/shop/gym-duffel-bag'); ok(await vis(p.getByText('Out of stock')) && !(await p.getByRole('button', { name: 'Add to Cart', exact: true }).count()), 'out-of-stock product cannot be added');
   await p.goto(B + '/shop/training-tee');
   ok(await p.getByLabel(/XXL/).isDisabled(), 'sold-out size is disabled');
   await p.getByText('M', { exact: true }).click(); await p.getByRole('button', { name: 'Increase quantity' }).click(); await p.getByRole('button', { name: 'Increase quantity' }).click();
-  await p.getByRole('button', { name: 'Add to Cart' }).click();
+  await p.getByRole('button', { name: 'Add to Cart', exact: true }).click();
   ok(await vis(p.getByText('Iron Harbor Training T-Shirt (M) added to cart')), 'add size M ×3 shows confirmation');
   ok((await cartCount(p)) === 'Cart, 3 items', 'nav cart count updates');
   await p.goto(B + '/shop/strawberry-protein-shake');
   for (let i = 0; i < 8; i++) { const inc = p.getByRole('button', { name: 'Increase quantity' }); if (await inc.isEnabled()) await inc.click(); }
   ok((await p.getByLabel('Quantity', { exact: true }).inputValue()) === '6', 'quantity capped at stock (6)');
-  await p.getByRole('button', { name: 'Add to Cart' }).click();
+  await p.getByRole('button', { name: 'Add to Cart', exact: true }).click();
   ok(await vis(p.getByText('You have all available stock')), 'cannot exceed inventory');
 
   // 3. Cart, then checkout requires login and keeps the cart
   await p.goto(B + '/cart'); ok(await vis(p.getByText('Sales tax')), 'cart shows totals with tax');
   await p.getByRole('button', { name: 'Remove Strawberry Protein Shake from cart' }).click();
   ok(!(await p.getByText('Strawberry Protein Shake').count()), 'remove item');
-  await p.goto(B + '/shop/strawberry-protein-shake'); await p.getByRole('button', { name: 'Add to Cart' }).click();
+  await p.goto(B + '/shop/strawberry-protein-shake'); await p.getByRole('button', { name: 'Add to Cart', exact: true }).click();
   await p.goto(B + '/cart'); await p.getByRole('link', { name: 'Proceed to Checkout' }).click();
   await p.waitForURL(/\/login\?next=%2Fcheckout/); ok(await vis(p.getByText('Your cart is saved')), 'checkout asks to log in, cart preserved');
   await p.getByRole('button', { name: 'Use the demo account' }).click(); await p.getByRole('button', { name: 'Log In' }).click();
@@ -69,8 +69,8 @@ const cartCount = (p) => p.getByRole('link', { name: /^Cart, / }).getAttribute('
     all[uid] = { payments: [], membership: { id: 'm', memberId: 'IHF-2026-T', planId: 'plus', status: 'active', startDate: now.toISOString(), periodStart: now.toISOString(), nextBillingDate: next.toISOString(), memberSince: now.toISOString() } };
     localStorage.setItem('ihf.billing.v1', JSON.stringify(all));
   });
-  await p.goto(B + '/shop/gym-towel'); await p.getByRole('button', { name: 'Add to Cart' }).click();
-  await p.goto(B + '/shop/vanilla-protein-shake'); await p.getByRole('button', { name: 'Add to Cart' }).click();
+  await p.goto(B + '/shop/gym-towel'); await p.getByRole('button', { name: 'Add to Cart', exact: true }).click();
+  await p.goto(B + '/shop/vanilla-protein-shake'); await p.getByRole('button', { name: 'Add to Cart', exact: true }).click();
   await p.goto(B + '/cart');
   ok(await vis(p.getByText('Plus member discount (10%)')) && await vis(p.getByText('−$1.20')), 'Plus 10% discount on eligible items only ($1.20 on the towel)');
 
@@ -81,7 +81,7 @@ const cartCount = (p) => p.getByRole('link', { name: /^Cart, / }).getAttribute('
 
   // 8. Orders: status progression and cancellation
   await p.goto(B + '/dashboard'); ok(await vis(p.getByText(/IHF-ORD-/)), 'dashboard shows recent order');
-  await p.goto(B + '/dashboard/orders'); await p.getByRole('link', { name: /View order details/ }).first().click();
+  await p.goto(B + '/dashboard/orders'); await p.getByRole('link', { name: /View Order Details/ }).first().click();
   ok(await vis(p.getByText('Order confirmed').first()), 'order starts as confirmed');
   await p.getByRole('button', { name: 'Demo: next status' }).click(); ok(await vis(p.getByText('Preparing').first()), 'status → Preparing');
   await p.getByRole('button', { name: 'Cancel Order' }).click(); await p.getByRole('button', { name: 'Yes, Cancel Order' }).click();

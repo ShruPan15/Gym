@@ -17,7 +17,7 @@ export function CtaBand({
   secondary?: { label: string; href: string } | null;
 }) {
   return (
-    <section aria-labelledby="cta-title" className="grain relative isolate overflow-hidden bg-orange text-navy">
+    <section aria-labelledby="cta-title" className="grain relative isolate overflow-hidden bg-orange-500 text-navy">
       <div aria-hidden className="absolute inset-0 -z-10">
         <div className="absolute right-[-10%] top-[-30%] h-[140%] w-[60%] rounded-full bg-[radial-gradient(closest-side,#ffb27a,transparent)] blur-2xl" />
         <div className="streaks absolute inset-0 opacity-40 mix-blend-overlay" />
@@ -27,7 +27,7 @@ export function CtaBand({
           {title} <span className="italic text-white [text-shadow:0_2px_30px_rgba(11,23,40,.25)]">{accent}</span>
         </h2>
         <div className="lg:col-span-5 lg:pb-4 xl:pl-10">
-          <p className="text-lg font-medium leading-relaxed text-navy/80">{body}</p>
+          <p className="text-lg font-medium leading-relaxed text-navy">{body}</p>
           <div className="mt-8 flex flex-wrap gap-3">
             <Link href={primary.href} className={buttonClass("dark", "lg")}>
               {primary.label} <ArrowUpRight className="h-4 w-4" aria-hidden />

@@ -27,7 +27,20 @@ export function Navbar() {
 
   useEffect(() => {
     document.body.style.overflow = open ? "hidden" : "";
+    if (!open) return;
+    // Escape closes the mobile menu and returns focus to the toggle.
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        setOpen(false);
+        document.getElementById("menu-toggle")?.focus();
+      }
+    };
+    document.addEventListener("keydown", onKey);
+    return () => document.removeEventListener("keydown", onKey);
   }, [open]);
+
+  // Close the menu after navigating.
+  useEffect(() => setOpen(false), [pathname]);
 
   return (
     <header className="fixed inset-x-0 top-0 z-50 px-3 pt-3 sm:px-5 sm:pt-4">
@@ -40,10 +53,11 @@ export function Navbar() {
           "mx-auto flex h-16 max-w-[1320px] items-center justify-between rounded-2xl pl-4 pr-2 transition-all duration-500 ease-[var(--ease-brand)] sm:pl-5",
           scrolled || open
             ? "bg-navy/95 shadow-[0_20px_50px_-20px_rgba(0,0,0,.6)] ring-1 ring-white/10 backdrop-blur-md"
-            : "bg-navy/30 ring-1 ring-white/10 backdrop-blur-[6px]",
+            : "bg-navy/75 ring-1 ring-white/10 backdrop-blur-md",
         )}
       >
-        <Link href="/" aria-label="Iron Harbor Fitness — home" onClick={() => setOpen(false)}>
+        <Link href="/" onClick={() => setOpen(false)}>
+          <span className="sr-only">Home: </span>
           <Logo className="scale-[0.92] origin-left" />
         </Link>
 
@@ -98,6 +112,7 @@ export function Navbar() {
             onClick={() => setOpen((v) => !v)}
             aria-expanded={open}
             aria-controls="mobile-menu"
+            id="menu-toggle"
             aria-label={open ? "Close menu" : "Open menu"}
             className="grid h-11 w-11 place-items-center rounded-xl text-white transition hover:bg-white/10 lg:hidden"
           >

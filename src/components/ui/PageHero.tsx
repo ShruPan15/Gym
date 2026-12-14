@@ -1,7 +1,7 @@
 import Link from "next/link";
 import clsx from "clsx";
 import { ChevronRight } from "lucide-react";
-import { asset } from "@/lib/asset";
+import { responsive } from "@/lib/responsive";
 
 export interface Crumb {
   label: string;
@@ -61,7 +61,7 @@ export function PageHero({
       {image ? (
         <div aria-hidden className="absolute inset-0 -z-10">
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={asset(image)} alt="" className="h-full w-full object-cover" style={{ objectPosition: imagePosition }} />
+          <img {...responsive(image)} sizes="100vw" alt="" fetchPriority="high" className="h-full w-full object-cover" style={{ objectPosition: imagePosition }} />
           <div className="absolute inset-0 bg-[linear-gradient(90deg,rgba(6,14,26,.95)_0%,rgba(6,14,26,.82)_40%,rgba(6,14,26,.35)_100%)]" />
           <div className="absolute inset-x-0 bottom-0 h-32 bg-gradient-to-t from-navy-950 to-transparent" />
         </div>

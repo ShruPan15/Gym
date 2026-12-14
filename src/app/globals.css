@@ -7,7 +7,9 @@
 @theme {
   /* Brand */
   --color-orange: #ff6b00;
-  --color-orange-600: #e85f00;
+  /* Accessible orange variants for text on light backgrounds */
+  --color-orange-500: #e05a00; /* large text ≥3:1 on white/off-white */
+  --color-orange-600: #b84a00; /* small text ≥4.5:1 on white/off-white */
   --color-orange-300: #ff9a4d;
   --color-orange-50: #fff3ea;
   --color-navy: #0b1728;
@@ -17,7 +19,7 @@
   --color-off-white: #f5f7fa;
   --color-charcoal: #202833;
   --color-muted: #6b7280;
-  --color-success: #16834b;
+  --color-success: #12743f;
   --color-danger: #dc2626;
 
   /* Type */
@@ -92,8 +94,8 @@
   to { transform: translateX(-50%); }
 }
 @keyframes rise {
-  from { opacity: 0; transform: translateY(24px); }
-  to { opacity: 1; transform: translateY(0); }
+  from { transform: translateY(16px); }
+  to { transform: translateY(0); }
 }
 .animate-drift { animation: drift 14s var(--ease-brand) infinite; }
 .animate-marquee { animation: marquee 38s linear infinite; }

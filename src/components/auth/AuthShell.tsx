@@ -34,7 +34,7 @@ export function AuthShell({
 
         <aside className="relative hidden overflow-hidden rounded-[20px] lg:col-span-6 lg:block xl:col-span-7">
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={asset(image)} alt="" className="absolute inset-0 h-full w-full object-cover" />
+          <img src={asset(image)} alt="" loading="lazy" className="absolute inset-0 h-full w-full object-cover" />
           <div className="absolute inset-0 bg-gradient-to-t from-navy-950 via-navy-950/40 to-transparent" />
           <div className="absolute inset-x-0 bottom-0 p-10 text-white xl:p-12">
             <p className="display text-5xl xl:text-6xl">{aside.title}</p>

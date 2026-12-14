@@ -22,7 +22,7 @@ export function Stepper({ current }: { current: number }) {
             >
               {done ? <Check className="h-4 w-4" strokeWidth={3} aria-hidden /> : i + 1}
             </span>
-            <span className={clsx("font-medium", active ? "text-white" : done ? "text-white/80" : "text-white/45")}>
+            <span className={clsx("font-medium", active ? "text-white" : done ? "text-white/80" : "text-white/60")}>
               {s}
               {done && <span className="sr-only"> (completed)</span>}
             </span>

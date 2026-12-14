@@ -40,8 +40,8 @@ export default function MyOrdersPage() {
                 Ordered {new Date(o.createdAt).toLocaleDateString(undefined, { day: "numeric", month: "short", year: "numeric" })} · {items} item{items === 1 ? "" : "s"} · {formatMoney(o.total)} · Pickup {formatDay(o.pickup.day, { weekday: "short", day: "numeric", month: "short" })}, {pickupWindows.find((w) => w.id === o.pickup.window)?.label.toLowerCase()}
               </p>
             </div>
-            <Link href={`/dashboard/orders/view?id=${o.id}`} className={buttonClass("ghost", "md")} aria-label={`View order details for ${o.number}`}>
-              View Order Details <ArrowUpRight className="h-4 w-4" aria-hidden />
+            <Link href={`/dashboard/orders/view?id=${o.id}`} className={buttonClass("ghost", "md")}>
+              View Order Details<span className="sr-only"> for {o.number}</span> <ArrowUpRight className="h-4 w-4" aria-hidden />
             </Link>
           </li>
         );

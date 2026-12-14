@@ -23,7 +23,7 @@ const meta: Record<SessionStatus, { label: string; icon: typeof CircleDot; cls: 
   booked: { label: "Booked", icon: CalendarCheck, cls: "bg-navy text-white" },
   cancelled: { label: "Cancelled", icon: XCircle, cls: "bg-[#fdecec] text-[#a11b1b]" },
   completed: { label: "Completed", icon: CheckCircle2, cls: "bg-navy/[0.07] text-charcoal" },
-  closed: { label: "Booking closed", icon: Lock, cls: "bg-navy/[0.07] text-muted" },
+  closed: { label: "Booking closed", icon: Lock, cls: "bg-navy/[0.07] text-charcoal/85" },
   window: { label: "Not open yet", icon: Clock3, cls: "bg-navy/[0.07] text-charcoal" },
 };
 

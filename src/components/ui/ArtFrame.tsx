@@ -1,7 +1,7 @@
 import clsx from "clsx";
 import { Camera } from "lucide-react";
 import { site } from "@/config/site";
-import { asset } from "@/lib/asset";
+import { responsive } from "@/lib/responsive";
 
 export type ArtVariant = "ember" | "tide" | "dusk" | "flare";
 
@@ -32,6 +32,7 @@ export function ArtFrame({
   notePos = "tl",
   priority = false,
   imgClassName,
+  sizes = "(min-width: 1024px) 50vw, 100vw",
 }: {
   variant?: ArtVariant;
   note?: string;
@@ -43,12 +44,14 @@ export function ArtFrame({
   notePos?: "tl" | "tr" | "bl" | "br";
   priority?: boolean;
   imgClassName?: string;
+  /** Rendered width hint for srcset selection. */
+  sizes?: string;
 }) {
   return (
     <div className={clsx("grain isolate overflow-hidden bg-navy", !/\b(absolute|fixed)\b/.test(className ?? "") && "relative", className)}>
       {src ? (
         // eslint-disable-next-line @next/next/no-img-element
-        <img src={src.startsWith("/") ? asset(src) : src} alt={alt} loading={priority ? "eager" : "lazy"} className={clsx("absolute inset-0 h-full w-full object-cover transition-transform duration-[1400ms] ease-[var(--ease-brand)] group-hover:scale-105", imgClassName)} />
+        <img {...(src.startsWith("/") ? responsive(src) : { src })} sizes={sizes} alt={alt} loading={priority ? "eager" : "lazy"} fetchPriority={priority ? "high" : undefined} decoding="async" className={clsx("absolute inset-0 h-full w-full object-cover transition-transform duration-[1400ms] ease-[var(--ease-brand)] group-hover:scale-105", imgClassName)} />
       ) : (
         <>
           <div

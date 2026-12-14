@@ -38,7 +38,7 @@ export function SectionHeading({
           dark ? "text-white" : "text-navy",
         )}
       >
-        {title} {accent && <span className="text-orange">{accent}</span>}
+        {title} {accent && <span className={dark ? "text-orange" : "text-orange-500"}>{accent}</span>}
       </h2>
       {intro && (
         <p className={clsx("mt-5 max-w-xl text-base leading-relaxed sm:text-lg", align === "center" && "mx-auto", dark ? "text-white/65" : "text-muted")}>

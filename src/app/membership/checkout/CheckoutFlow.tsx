@@ -348,12 +348,13 @@ export function CheckoutFlow() {
                 <p className="display text-4xl">{plan.name}</p>
                 <p className="text-white/70">{formatPrice(plan.priceCents)} / month</p>
               </div>
+              {q.kind === "upgrade" && membership && (
+                <p className="relative mt-6 text-[15px] text-white/75">
+                  Upgrade from {planById(membership.planId).name}, prorated for {Math.round(q.fraction * 100)}% of this period
+                </p>
+              )}
               <dl className="relative mt-6 space-y-3 border-t border-white/15 pt-5 text-[15px]">
-                {q.kind === "upgrade" && membership && (
-                  <div className="flex justify-between gap-4 text-white/75">
-                    <dt>Upgrade from {planById(membership.planId).name}, prorated for {Math.round(q.fraction * 100)}% of this period</dt>
-                  </div>
-                )}
+
                 <div className="flex justify-between gap-4">
                   <dt className="text-white/75">{q.kind === "upgrade" ? "Price difference" : "First month"}</dt>
                   <dd>{formatPrice(q.amountCents)}</dd>
@@ -366,10 +367,10 @@ export function CheckoutFlow() {
                   <dt className="font-semibold">Due today</dt>
                   <dd className="display text-4xl">{formatPrice(q.amountCents)}</dd>
                 </div>
-                <p className="text-sm text-white/55">
-                  Then {formatPrice(plan.priceCents)} / month from {formatDate(q.nextBillingDate)}. Test mode: no real charge.
-                </p>
               </dl>
+              <p className="relative mt-3 text-sm text-white/60">
+                Then {formatPrice(plan.priceCents)} / month from {formatDate(q.nextBillingDate)}. Test mode: no real charge.
+              </p>
             </div>
             <p className="mt-4 flex items-center gap-2 px-1 text-sm text-muted">
               <Sparkles className="h-4 w-4 text-orange-600" aria-hidden /> Signed in as {user.email}

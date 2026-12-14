@@ -34,10 +34,12 @@ export function ProductCard({ p }: { p: Product }) {
   const multi = p.variants.length > 1;
   return (
     <article className="group flex h-full flex-col rounded-[var(--radius-card)] bg-white p-3 ring-1 ring-navy/[0.06] transition-shadow duration-500 hover:shadow-[0_30px_60px_-30px_rgba(11,23,40,.35)]">
-      <Link href={`/shop/${p.slug}`} className="relative block overflow-hidden rounded-[10px]" aria-label={`View ${p.name}`}>
-        <ArtFrame variant={p.art} note={p.photo} src={p.image} alt={p.name} className={clsx("aspect-square", stock === 0 && "opacity-60")} />
-        <span className="absolute bottom-3 left-3 z-10 rounded-full bg-white px-2.5 py-1 text-[11px] font-semibold text-navy">{p.category}</span>
-      </Link>
+      <div className="relative">
+        <Link href={`/shop/${p.slug}`} className="block overflow-hidden rounded-[10px]" tabIndex={-1}>
+          <ArtFrame variant={p.art} note={p.photo} src={p.image} alt={p.name} sizes="(min-width: 1024px) 300px, (min-width: 640px) 50vw, 100vw" className={clsx("aspect-square", stock === 0 && "opacity-60")} />
+        </Link>
+        <span className="pointer-events-none absolute bottom-3 left-3 z-10 rounded-full bg-white px-2.5 py-1 text-[11px] font-semibold text-navy">{p.category}</span>
+      </div>
       <div className="flex flex-1 flex-col px-2 pb-1 pt-5">
         <h3 className="font-semibold leading-snug text-navy">
           <Link href={`/shop/${p.slug}`} className="hover:text-orange-600">{p.name}</Link>
@@ -52,16 +54,15 @@ export function ProductCard({ p }: { p: Product }) {
             <span className="inline-flex h-11 items-center rounded-full bg-off-white px-4 text-[13px] font-semibold text-muted">Out of stock</span>
           ) : multi ? (
             <Link href={`/shop/${p.slug}`} className="inline-flex h-11 items-center rounded-full bg-navy px-4 text-[13px] font-semibold text-white transition hover:bg-orange hover:text-navy">
-              Choose {p.optionName}
+              Choose {p.optionName}<span className="sr-only">: {p.name}</span>
             </Link>
           ) : (
             <button
               type="button"
               onClick={() => add(p.slug, p.variants[0].id)}
               className="inline-flex h-11 items-center gap-1.5 rounded-full bg-navy pl-3.5 pr-4 text-[13px] font-semibold text-white transition hover:bg-orange hover:text-navy active:scale-95"
-              aria-label={`Add ${p.name} to cart`}
             >
-              <Plus className="h-4 w-4" aria-hidden /> Add to Cart
+              <Plus className="h-4 w-4" aria-hidden /> Add to Cart<span className="sr-only">: {p.name}</span>
             </button>
           )}
         </div>

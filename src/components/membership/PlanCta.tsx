@@ -21,9 +21,9 @@ export function PlanCta({ planId, hot, onDark = hot, className = "relative mt-10
     <Link
       href={`/membership/checkout?plan=${p.id}`}
       className={buttonClass(hot ? "primary" : "ghost", size, className)}
-      aria-label={`${verb} ${p.name} membership, ${formatPrice(p.priceCents)} per month`}
     >
       {verb} {p.name}
+      <span className="sr-only"> membership, {formatPrice(p.priceCents)} per month</span>
     </Link>
   );
 }

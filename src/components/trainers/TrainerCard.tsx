@@ -11,6 +11,7 @@ export function TrainerCard({ trainer: t }: { trainer: Trainer }) {
         variant={t.art}
         note={t.photo}
         src={t.image}
+        sizes="(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw"
         alt={`${t.name}, ${t.specialty} coach (sample profile)`}
         className="absolute inset-0"
         imgClassName="object-top grayscale-[60%] group-hover:grayscale-0 group-focus-within:grayscale-0"

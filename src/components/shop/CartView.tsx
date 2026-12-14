@@ -71,9 +71,8 @@ export function CartView() {
                           type="button"
                           onClick={() => remove(l.slug, l.variantId)}
                           className="inline-flex h-11 items-center gap-1.5 rounded-full px-3 text-sm font-semibold text-muted hover:bg-off-white hover:text-danger"
-                          aria-label={`Remove ${l.product.name} from cart`}
                         >
-                          <Trash2 className="h-4 w-4" aria-hidden /> Remove
+                          <Trash2 className="h-4 w-4" aria-hidden /> Remove<span className="sr-only"> {l.product.name} from cart</span>
                         </button>
                       </div>
                     </div>

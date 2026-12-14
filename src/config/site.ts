@@ -2,6 +2,9 @@
  * Central business configuration.
  * Values wrapped in [brackets] are PLACEHOLDERS awaiting client confirmation.
  */
+/** Public URL of the deployed site (with trailing slash). Override with NEXT_PUBLIC_SITE_URL. */
+export const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "https://shrupan15.github.io/Gym/";
+
 export const site = {
   name: "Iron Harbor Fitness",
   shortName: "Iron Harbor",

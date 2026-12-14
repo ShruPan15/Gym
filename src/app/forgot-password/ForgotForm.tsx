@@ -43,7 +43,7 @@ export function ForgotForm() {
           <div className="flex items-start gap-4 rounded-xl bg-[#e7f6ee] p-5 text-[#0f6a3c]">
             <MailCheck className="mt-0.5 h-6 w-6 shrink-0" aria-hidden />
             <p className="text-[15px] leading-relaxed">
-              If an account exists for <strong>{sent.email}</strong>, a password reset link is on its way. It expires in 30 minutes.
+              If an account exists for <strong>{sent.email}</strong>, a password reset link has been created. It expires in 30 minutes.
             </p>
           </div>
 

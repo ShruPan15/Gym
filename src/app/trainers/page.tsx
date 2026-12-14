@@ -59,15 +59,15 @@ export default function TrainersPage() {
                           ))}
                         </dd>
                       </div>
-                      <div className="flex flex-wrap gap-x-8 gap-y-3">
-                        <div>
-                          <dt className="font-semibold text-navy">Coaches</dt>
-                          <dd className="mt-1 text-muted">{classes.join(", ")}</dd>
-                        </div>
-                        <div>
-                          <dt className="font-semibold text-navy">Experience</dt>
-                          <dd className="mt-1 text-muted">{t.experienceYears ? `${t.experienceYears} years` : "To be confirmed"}</dd>
-                        </div>
+                    </dl>
+                    <dl className="mt-4 flex flex-wrap gap-x-8 gap-y-3 text-sm">
+                      <div>
+                        <dt className="font-semibold text-navy">Coaches</dt>
+                        <dd className="mt-1 text-muted">{classes.join(", ")}</dd>
+                      </div>
+                      <div>
+                        <dt className="font-semibold text-navy">Experience</dt>
+                        <dd className="mt-1 text-muted">{t.experienceYears ? `${t.experienceYears} years` : "To be confirmed"}</dd>
                       </div>
                     </dl>
 
@@ -75,9 +75,8 @@ export default function TrainersPage() {
                       <Link
                         href={`/trainers/${t.slug}`}
                         className={buttonClass("dark", "md")}
-                        aria-label={`View ${t.name}'s profile`}
                       >
-                        View Profile <ArrowUpRight className="h-4 w-4" aria-hidden />
+                        View Profile<span className="sr-only">: {t.name}</span> <ArrowUpRight className="h-4 w-4" aria-hidden />
                       </Link>
                     </div>
                   </div>

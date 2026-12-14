@@ -172,7 +172,7 @@ export function ScheduleView() {
                   className={clsx(
                     "flex min-w-[64px] shrink-0 flex-col items-center rounded-2xl px-3 py-3 transition",
                     selected ? "bg-orange text-navy" : "bg-white/[0.06] text-white hover:bg-white/15",
-                    past && !selected && "opacity-50",
+                    past && !selected && "text-white/60",
                   )}
                 >
                   <span className="text-xs font-semibold uppercase">{formatDay(d, { weekday: "short" })}</span>
@@ -317,13 +317,12 @@ export function ScheduleView() {
                             onClick={() => setOpenId(s.id)}
                             className={clsx(
                               "w-full rounded-xl p-2.5 text-left transition",
-                              st.status === "booked" ? "bg-navy text-white" : "bg-off-white hover:bg-navy/[0.06]",
-                              muted && "opacity-60",
+                              st.status === "booked" ? "bg-navy text-white" : muted ? "bg-transparent text-charcoal/75 ring-1 ring-navy/[0.08]" : "bg-off-white text-navy hover:bg-navy/[0.06]",
                             )}
                           >
                             <span className="block font-display text-lg font-bold leading-none">{formatTime(s.time)}</span>
                             <span className="mt-1 block text-[13px] font-semibold leading-tight">{s.title}</span>
-                            <span className={clsx("mt-1 block text-[11px]", st.status === "booked" ? "text-white/70" : "text-muted")}>
+                            <span className={clsx("mt-1 block text-[11px]", st.status === "booked" ? "text-white/70" : muted ? "" : "text-muted")}>
                               {st.status === "booked" ? "✓ Booked" : st.status === "full" ? "Full" : st.status === "closed" ? "Closed" : st.status === "completed" ? "Completed" : st.status === "window" ? "Not open yet" : `${st.spots} left`}
                             </span>
                           </button>
@@ -346,11 +345,11 @@ export function ScheduleView() {
 function SessionAction({ status, onOpen, title }: { status: ReturnType<typeof sessionStatus>; onOpen: () => void; title: string }) {
   const base = "inline-flex h-11 w-full items-center justify-center rounded-full px-5 text-sm font-semibold transition sm:w-auto";
   if (status === "available" || status === "limited" || status === "cancelled")
-    return <button type="button" onClick={onOpen} aria-label={`Book ${title}`} className={clsx(base, "bg-orange text-navy hover:bg-orange-300")}>Book Now</button>;
+    return <button type="button" onClick={onOpen} className={clsx(base, "bg-orange text-navy hover:bg-orange-300")}>Book Now<span className="sr-only">: {title}</span></button>;
   if (status === "booked")
-    return <button type="button" onClick={onOpen} aria-label={`Manage booking for ${title}`} className={clsx(base, "bg-navy text-white hover:bg-harbor")}>Manage</button>;
+    return <button type="button" onClick={onOpen} className={clsx(base, "bg-navy text-white hover:bg-harbor")}>Manage<span className="sr-only"> booking: {title}</span></button>;
   if (status === "closed" || status === "completed") return null;
-  return <button type="button" onClick={onOpen} aria-label={`View details for ${title}`} className={clsx(base, "text-navy ring-1 ring-navy/15 hover:ring-navy/40")}>Details</button>;
+  return <button type="button" onClick={onOpen} className={clsx(base, "text-navy ring-1 ring-navy/15 hover:ring-navy/40")}>Details<span className="sr-only">: {title}</span></button>;
 }
 
 function EmptyDay({ onClear }: { onClear?: () => void }) {

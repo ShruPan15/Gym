@@ -36,7 +36,7 @@ export function Hero() {
             Memberships from {from}/month
           </p>
 
-          <h1 id="hero-title" className="display animate-rise mt-7 text-[clamp(60px,10.5vw,168px)] [animation-delay:80ms]">
+          <h1 id="hero-title" className="display mt-7 text-[clamp(60px,10.5vw,168px)]">
             <span className="block">Built for</span>
             <span className="block">strength.</span>
             <span className="mt-3 block font-semibold italic text-white/90 [font-size:0.5em] [letter-spacing:0]">
@@ -44,11 +44,11 @@ export function Hero() {
             </span>
           </h1>
 
-          <p className="animate-rise mt-7 max-w-md text-[17px] leading-relaxed text-white/70 [animation-delay:160ms]">
+          <p className="mt-7 max-w-md text-[17px] leading-relaxed text-white/70">
             Train with purpose, build confidence and become your strongest self at Iron Harbor Fitness.
           </p>
 
-          <div className="animate-rise mt-9 flex flex-wrap items-center gap-3 [animation-delay:240ms]">
+          <div className="animate-rise mt-9 flex flex-wrap items-center gap-3 [animation-delay:120ms]">
             <ButtonLink href="/membership" size="lg" arrow>
               Join Now
             </ButtonLink>

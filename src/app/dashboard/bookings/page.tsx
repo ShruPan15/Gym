@@ -106,9 +106,8 @@ export default function MyBookingsPage() {
                       type="button"
                       onClick={() => setToCancel({ b, s })}
                       className="inline-flex h-11 items-center justify-center rounded-full border border-danger/40 px-5 text-sm font-semibold text-danger transition hover:bg-danger hover:text-white"
-                      aria-label={`Cancel booking for ${s.title} on ${formatDay(s.day)}`}
                     >
-                      Cancel Booking
+                      Cancel Booking<span className="sr-only"> for {s.title} on {formatDay(s.day)}</span>
                     </button>
                   )}
                 </li>

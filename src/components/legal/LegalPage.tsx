@@ -64,7 +64,7 @@ export function LegalPage({
               {sections.map((s, i) => (
                 <section key={s.id} id={s.id} aria-labelledby={`${s.id}-h`} className="scroll-mt-28">
                   <h2 id={`${s.id}-h`} className="display text-3xl text-navy sm:text-4xl">
-                    <span className="text-orange">{i + 1}.</span> {s.title}
+                    <span className="text-orange-500">{i + 1}.</span> {s.title}
                   </h2>
                   <div className="legal mt-4 space-y-4 text-[16px] leading-relaxed text-charcoal/85">{s.body}</div>
                 </section>
