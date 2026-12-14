@@ -1,0 +1,14 @@
+User-Agent: *
+Allow: /
+Disallow: /Gym/dashboard
+Disallow: /Gym/checkout
+Disallow: /Gym/cart
+Disallow: /Gym/membership/checkout
+Disallow: /Gym/membership/confirmation
+Disallow: /Gym/orders
+Disallow: /Gym/login
+Disallow: /Gym/signup
+Disallow: /Gym/forgot-password
+Disallow: /Gym/reset-password
+
+Sitemap: https://shrupan15.github.io/Gym/sitemap.xml
